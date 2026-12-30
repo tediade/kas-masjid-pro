@@ -1,4 +1,5 @@
 import { QrCode, FileSpreadsheet, Users, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { LINKS } from '../data.js';
 
 const SERVICES = [
@@ -28,7 +29,7 @@ const SERVICES = [
   },
   {
     id: 'portal',
-    href: LINKS.login,
+    href: LINKS.dkmPersetujuan,
     icon: ShieldCheck,
     iconWrap: 'bg-surface-subtle text-on-surface-body',
     title: 'Portal Pengurus',
@@ -45,10 +46,13 @@ export default function LayananCepat() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
         {SERVICES.map((service) => {
           const Icon = service.icon;
+          const isInternal = service.href.startsWith('/');
+          const Tag = isInternal ? Link : 'a';
+          const navProps = isInternal ? { to: service.href } : { href: service.href };
           return (
-            <a
+            <Tag
               key={service.id}
-              href={service.href}
+              {...navProps}
               className="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col gap-sm hover:border-primary transition-colors duration-state-change"
             >
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${service.iconWrap}`}>
@@ -56,7 +60,7 @@ export default function LayananCepat() {
               </div>
               <h3 className="font-title text-title-md text-on-surface">{service.title}</h3>
               <p className="font-body text-body-sm text-on-surface-muted">{service.desc}</p>
-            </a>
+            </Tag>
           );
         })}
       </div>

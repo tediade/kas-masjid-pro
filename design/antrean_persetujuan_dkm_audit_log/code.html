@@ -135,7 +135,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Navigation Menu -->
         <nav aria-label="Menu Ketua DKM" class="flex flex-col gap-xs">
-          <a href="#ringkasan" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <a href="../ringkasan-dkm/RingkasanDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="layout-dashboard" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Ringkasan DKM</span>
           </a>
@@ -146,14 +146,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <span id="sidebar-pending-count" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
           </a>
-          <a href="#audit-log" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <a href="../audit-log/AuditLogDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="shield-alert" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Audit Log</span>
           </a>
-          <button type="button" onclick="closeMobileSidebar(); showToast(&#39;Membuka modul Terbitkan Laporan Resmi...&#39;)" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change text-left">
+          <a href="../terbitkan-lpj/TerbitkanLPJ.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="file-check" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Terbitkan LPJ</span>
-          </button>
+          </a>
         </nav>
       </div>
 

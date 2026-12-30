@@ -7,6 +7,7 @@ export const LINKS = {
   profilKontak: '#profil',
   hubungi: '#profil',
   login: '#login',
+  dkmPersetujuan: '/dkm/persetujuan',
 };
 
 export const DEFAULT_PROFILE = {

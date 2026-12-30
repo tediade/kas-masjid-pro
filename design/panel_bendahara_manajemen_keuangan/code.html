@@ -139,22 +139,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <i data-lucide="wallet" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Ringkasan Kas</span>
           </a>
-          <button type="button" onclick="closeMobileSidebar(); openTxModal()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change text-left">
+          <a href="../verifikasi-donasi/VerifikasiDonasi.html" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-sm px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <i data-lucide="scan-line" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label font-label text-label-md truncate" data-design-text-token="label-md">Verifikasi Donasi</span>
+            </div>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="../persetujuan-dkm/AntreanPersetujuanDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="check-square" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Persetujuan DKM</span>
+          </a>
+          <a href="../catatan-transaksi/CatatanTransaksi.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="plus-circle" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Catat Transaksi</span>
-          </button>
-          <a href="#tagihan" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-sm px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          </a>
+          <a href="../tagihan-rutin/TagihanRutin.html" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-sm px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <div class="flex items-center gap-md min-w-0">
               <i data-lucide="receipt" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
               <span class="sidebar-label font-label text-label-md truncate" data-design-text-token="label-md">Tagihan Rutin</span>
             </div>
             <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
           </a>
-          <a href="#inventaris" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <a href="../inventaris-masjid/InventarisMasjid.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="package" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Inventaris Masjid</span>
           </a>
-          <a href="#laporan-generator" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <a href="../laporan-ekspor/LaporanEkspor.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="file-spreadsheet" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
             <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Laporan &amp; Ekspor</span>
           </a>

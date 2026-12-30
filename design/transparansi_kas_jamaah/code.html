@@ -476,7 +476,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="laporan" aria-labelledby="laporan-title" class="flex flex-col gap-md">
         <h2 id="laporan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pusat Unduhan Laporan</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <div id="laporan-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-md">
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex items-center justify-between gap-md">
             <div class="flex items-center gap-md min-w-0">
               <div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -578,9 +578,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <p id="nota-ref" class="font-mono text-mono-sm text-on-surface-body" data-design-text-token="mono-sm"></p>
         </div>
-        <button type="button" onclick="closeNotaModal()" class="w-full py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Tutup Pratinjau</span>
-        </button>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="copyNotaSummary()" class="w-full py-md px-md rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-xs">
+            <i data-lucide="copy" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Salin Ringkasan</span>
+          </button>
+          <button type="button" onclick="closeNotaModal()" class="w-full py-md px-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tutup</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -694,6 +700,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('nota-modal').hidden = true;
     }
 
+    function copyNotaSummary() {
+      const title = document.getElementById('nota-modal-title').textContent.trim();
+      const date = document.getElementById('nota-date').textContent.trim();
+      const amount = document.getElementById('nota-amount').textContent.trim();
+      const ref = document.getElementById('nota-ref').textContent.trim();
+      const text = `${title} (${date})\nNominal/Saldo: ${amount}\nKeterangan: ${ref}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast('Ringkasan laporan berhasil disalin ke papan klip.');
+    }
+
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -703,8 +721,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
     }
 
+    function syncPublishedLpjToPortal() {
+      const grid = document.getElementById('laporan-cards-grid');
+      if (!grid) return;
+      try {
+        const raw = localStorage.getItem('kasMasjidPublishedLPJ');
+        if (!raw) return;
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || !items.length) return;
+        const existingStatic = grid.innerHTML;
+        const dynamicCards = items.map(item => `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="bg-surface rounded-2xl border border-primary/30 shadow-sm p-lg flex items-center justify-between gap-md"
+          >
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="file-check-2" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">LPJ ${item.period}</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate" data-design-text-token="body-sm">${item.docNo} • Saldo ${item.balance}</p>
+              </div>
+            </div>
+            <button type="button" onclick="openNotaModal('LPJ ${item.period}', '${item.docNo}', '${item.balance}', '${(item.note || 'Disahkan resmi oleh Ketua DKM Masjid Al-Ikhlas.').replace(/'/g, "\\'")}')" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <i data-lucide="eye" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Lihat</span>
+            </button>
+          </article>
+        `).join('');
+        grid.innerHTML = dynamicCards + existingStatic;
+      } catch {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderChart();
+      syncPublishedLpjToPortal();
       if (window.lucide) lucide.createIcons();
     });
   </script>

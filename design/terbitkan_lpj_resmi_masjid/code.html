@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terbitkan LPJ Resmi Masjid — Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-30 bg-on-background/50 lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 -translate-x-full lg:static lg:translate-x-0 min-h-[1024px] w-64 bg-surface border-r border-outline flex flex-col justify-between shrink-0 transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg p-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p class="font-title text-title-md text-on-surface leading-tight truncate" data-design-text-token="title-md">Kas Masjid Pro</p>
+              <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Masjid Al-Ikhlas</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Lipat atau buka sidebar" class="hidden lg:flex w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface items-center justify-center shrink-0">
+            <i data-lucide="panel-left-close" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Tutup menu" class="lg:hidden w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="x" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Menu Ketua DKM" class="flex flex-col gap-xs">
+          <a href="../ringkasan-dkm/RingkasanDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Ringkasan DKM</span>
+          </a>
+          <a href="../persetujuan-dkm/AntreanPersetujuanDKM.html" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-sm px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <i data-lucide="check-square" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label font-label text-label-md truncate" data-design-text-token="label-md">Persetujuan</span>
+            </div>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+          <a href="../audit-log/AuditLogDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="shield-alert" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Audit Log</span>
+          </a>
+          <a href="#lpj" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <i data-lucide="file-check" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Terbitkan LPJ</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-lg border-t border-outline">
+        <div class="bg-background rounded-xl border border-outline p-md flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">AD</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">H. Ahmad Dahlan</p>
+            <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Ketua DKM / Verifikator</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-page-mobile lg:px-page-desktop py-md flex flex-wrap items-center justify-between gap-sm lg:gap-lg">
+        <div class="flex items-center gap-sm min-w-0 flex-1">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Buka menu navigasi" class="lg:hidden w-9 h-9 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Terbitkan LPJ Resmi Masjid</h1>
+            <p class="font-body text-body-sm text-on-surface-muted hidden sm:block" data-design-text-token="body-sm">Sahkan Laporan Pertanggungjawaban (LPJ) untuk dipublikasikan ke halaman Transparansi Jamaah.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Otorisasi Ketua DKM</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="lpj" class="flex-1 p-page-mobile lg:p-page-desktop flex flex-col gap-2xl max-w-6xl w-full mx-auto">
+
+        <!-- 2-Col: Form Penerbitan & Pratinjau LPJ -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Form Penerbitan -->
+          <form onsubmit="publishLpj(event)" class="lg:col-span-7 bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pengesahan Laporan Baru</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="lpj-period" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Periode Laporan</label>
+                <select id="lpj-period" onchange="syncLpjPreview()" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                  <option value="Desember 2026">Bulanan — Desember 2026</option>
+                  <option value="Triwulan IV 2026">Triwulan IV (Okt–Des 2026)</option>
+                  <option value="Tahunan 2026">Laporan Tahunan 2026</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="lpj-doc-no" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nomor Dokumen Resmi</label>
+                <input id="lpj-doc-no" type="text" value="LPJ/DKM/XII/2026/012" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="lpj-note" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Catatan Pengantar Ketua DKM</label>
+              <textarea id="lpj-note" rows="3" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">Alhamdulillah, seluruh pemasukan infaq dan pengeluaran operasional bulan Desember 2026 telah diaudit dan sesuai dengan mutasi rekening resmi BSI DKM Masjid Al-Ikhlas.</textarea>
+            </div>
+
+            <div class="bg-background rounded-xl border border-outline p-md flex flex-col gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Daftar Periksa Kepatuhan DKM</span>
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" checked required class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Saldo akhir cocok dengan rekening koran Bank Syariah (BSI).</span>
+              </label>
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" checked required class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Seluruh pengeluaran di atas Rp1.000.000 telah disetujui Ketua DKM.</span>
+              </label>
+              <label class="flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" checked required class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Lampiran nota transaksi siap diakses publik di Transparansi Jamaah.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="self-start inline-flex items-center gap-sm px-xl py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="file-check-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Terbitkan &amp; Publikasikan LPJ</span>
+            </button>
+          </form>
+
+          <!-- Pratinjau Ringkasan LPJ -->
+          <article class="lg:col-span-5 bg-primary-hover text-on-primary rounded-2xl shadow-sm p-xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Pratinjau Dokumen LPJ</span>
+              <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Siap Sah</span>
+            </div>
+
+            <div>
+              <h3 id="preview-period-title" class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">LPJ Kas Masjid — Desember 2026</h3>
+              <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">DKM Masjid Al-Ikhlas Kota Baru</p>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between bg-on-primary/10 rounded-xl border border-on-primary/15 px-md py-sm">
+                <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Total Pemasukan</span>
+                <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">+Rp18.250.000</span>
+              </div>
+              <div class="flex items-center justify-between bg-on-primary/10 rounded-xl border border-on-primary/15 px-md py-sm">
+                <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Total Pengeluaran</span>
+                <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">-Rp7.420.000</span>
+              </div>
+              <div class="flex items-center justify-between bg-surface text-on-surface rounded-xl px-md py-sm">
+                <span class="font-label text-label-md text-on-surface-body" data-design-text-token="label-md">Saldo Akhir Kas</span>
+                <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Rp128.450.000</span>
+              </div>
+            </div>
+
+            <div class="pt-sm border-t border-on-primary/20 flex items-center justify-between text-body-sm">
+              <div>
+                <p class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Disahkan oleh</p>
+                <p class="font-title text-title-md text-on-primary" data-design-text-token="title-md">H. Ahmad Dahlan</p>
+              </div>
+              <div class="text-right">
+                <p class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Disusun oleh</p>
+                <p class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Bpk. Surya</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Arsip LPJ Terbit -->
+        <section aria-labelledby="arsip-lpj-title" class="flex flex-col gap-md">
+          <h2 id="arsip-lpj-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Arsip LPJ yang Telah Diterbitkan</h2>
+          <div class="w-full overflow-x-auto bg-surface rounded-2xl border border-outline shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-background">
+                  <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Nomor Dokumen</span></th>
+                  <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Periode</span></th>
+                  <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Saldo Akhir</span></th>
+                  <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Status Publikasi</span></th>
+                  <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="lpj-archive-body" class="divide-y divide-outline">
+                <tr class="hover:bg-background">
+                  <td class="px-lg py-md"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">LPJ/DKM/XI/2026/011</span></td>
+                  <td class="px-lg py-md"><span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">November 2026</span></td>
+                  <td class="px-lg py-md"><span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp117.620.000</span></td>
+                  <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Publik (Jamaah)</span></td>
+                  <td class="px-lg py-md text-right"><a href="../transparansi-jamaah/TransparansiJamaah.html#laporan" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">Lihat di Portal</a></td>
+                </tr>
+                <tr class="hover:bg-background">
+                  <td class="px-lg py-md"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">LPJ/DKM/X/2026/010</span></td>
+                  <td class="px-lg py-md"><span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Oktober 2026</span></td>
+                  <td class="px-lg py-md"><span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp108.450.000</span></td>
+                  <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Publik (Jamaah)</span></td>
+                  <td class="px-lg py-md text-right"><a href="../transparansi-jamaah/TransparansiJamaah.html#laporan" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">Lihat di Portal</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-50 bg-on-surface text-surface px-lg py-sm rounded-xl shadow-md font-label text-label-md max-w-[calc(100vw-2rem)] text-center">
+      <span id="toast-msg" data-design-text-token="label-md"></span>
+    </div>
+  </div>
+
+  <script>
+    let sidebarCollapsed = false;
+    function openMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+    function closeMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+    function toggleSidebar() {
+      sidebarCollapsed = !sidebarCollapsed;
+      const aside = document.getElementById('admin-sidebar');
+      aside.classList.toggle('w-64', !sidebarCollapsed);
+      aside.classList.toggle('w-20', sidebarCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => { el.hidden = sidebarCollapsed; });
+    }
+    function syncLpjPreview() {
+      const period = document.getElementById('lpj-period').value;
+      document.getElementById('preview-period-title').textContent = 'LPJ Kas Masjid — ' + period;
+    }
+    const LPJ_STORAGE_KEY = 'kasMasjidPublishedLPJ';
+    const defaultLpjArchive = [
+      {
+        docNo: 'LPJ/DKM/XI/2026/011',
+        period: 'November 2026',
+        balance: 'Rp117.620.000',
+        note: 'LPJ resmi bulan November 2026 telah diaudit dan disahkan Ketua DKM.'
+      },
+      {
+        docNo: 'LPJ/DKM/X/2026/010',
+        period: 'Oktober 2026',
+        balance: 'Rp108.450.000',
+        note: 'LPJ resmi bulan Oktober 2026 telah diaudit dan disahkan Ketua DKM.'
+      }
+    ];
+
+    function getPublishedLpjList() {
+      try {
+        const raw = localStorage.getItem(LPJ_STORAGE_KEY);
+        if (!raw) return defaultLpjArchive;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultLpjArchive;
+      } catch {
+        return defaultLpjArchive;
+      }
+    }
+
+    function renderLpjArchive() {
+      const tbody = document.getElementById('lpj-archive-body');
+      const items = getPublishedLpjList();
+      tbody.innerHTML = items.map((item, idx) => `
+        <tr class="hover:bg-background">
+          <td class="px-lg py-md"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">${item.docNo}</span></td>
+          <td class="px-lg py-md"><span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${item.period}</span></td>
+          <td class="px-lg py-md"><span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">${item.balance}</span></td>
+          <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Publik (Jamaah)</span></td>
+          <td class="px-lg py-md text-right">
+            <div class="inline-flex items-center justify-end gap-xs">
+              <button type="button" onclick="copyLpjSummary(${idx})" class="px-md py-xs rounded-xl bg-primary-container text-on-primary-container hover:bg-primary/15 font-label text-label-sm transition-colors duration-state-change">Salin Ringkasan</button>
+              <a href="../transparansi-jamaah/TransparansiJamaah.html#laporan" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">Lihat di Portal</a>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function copyLpjSummary(idx) {
+      const items = getPublishedLpjList();
+      const item = items[idx];
+      if (!item) return;
+      const summary = `LPJ Kas Masjid Al-Ikhlas (${item.period})%0ANomor: ${item.docNo}%0ASaldo Akhir: ${item.balance}%0ACatatan: ${item.note || ''}`;
+      const plain = decodeURIComponent(summary);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).catch(() => {});
+      }
+      showToast('Ringkasan ' + item.docNo + ' berhasil disalin ke papan klip.');
+    }
+
+    function publishLpj(e) {
+      e.preventDefault();
+      const period = document.getElementById('lpj-period').value;
+      const docNo = document.getElementById('lpj-doc-no').value.trim() || 'LPJ/DKM/XII/2026/012';
+      const note = document.getElementById('lpj-note').value.trim();
+      const current = getPublishedLpjList().filter(item => item.docNo !== docNo);
+      const nextList = [
+        {
+          docNo,
+          period,
+          balance: 'Rp128.450.000',
+          note: note || 'Telah disahkan oleh Ketua DKM Masjid Al-Ikhlas.'
+        },
+        ...current
+      ];
+      try {
+        localStorage.setItem(LPJ_STORAGE_KEY, JSON.stringify(nextList));
+      } catch {}
+      renderLpjArchive();
+      showToast('LPJ ' + period + ' berhasil disahkan dan dipublikasikan ke Portal Jamaah.');
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLpjArchive();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>
