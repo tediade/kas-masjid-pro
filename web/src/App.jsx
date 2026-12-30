@@ -4,6 +4,11 @@ import PersetujuanDkmPage from './pages/PersetujuanDkmPage.jsx';
 import RingkasanDkmPage from './pages/RingkasanDkmPage.jsx';
 import AuditLogPage from './pages/AuditLogPage.jsx';
 import TerbitkanLpjPage from './pages/TerbitkanLpjPage.jsx';
+import CatatanTransaksiPage from './pages/CatatanTransaksiPage.jsx';
+import FormDonasiPage from './pages/FormDonasiPage.jsx';
+import InventarisPage from './pages/InventarisPage.jsx';
+import LaporanEksporPage from './pages/LaporanEksporPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
 
 export default function App() {
   return (
@@ -13,6 +18,11 @@ export default function App() {
       <Route path="/dkm/persetujuan" element={<PersetujuanDkmPage />} />
       <Route path="/dkm/audit-log" element={<AuditLogPage />} />
       <Route path="/dkm/terbitkan-lpj" element={<TerbitkanLpjPage />} />
+      <Route path="/bendahara/catat-transaksi" element={<CatatanTransaksiPage />} />
+      <Route path="/bendahara/inventaris" element={<InventarisPage />} />
+      <Route path="/bendahara/laporan-ekspor" element={<LaporanEksporPage />} />
+      <Route path="/donasi" element={<FormDonasiPage />} />
+      <Route path="/login-pengurus" element={<LoginPage />} />
     </Routes>
   );
 }

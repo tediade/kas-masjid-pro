@@ -2,12 +2,13 @@ export const LINKS = {
   beranda: '#beranda',
   transparansi: '#transparansi',
   kegiatan: '#kegiatan',
-  donasi: '#donasi',
+  donasi: '/donasi',
   profil: '#profil',
   profilKontak: '#profil',
   hubungi: '#profil',
-  login: '#login',
+  login: '/login-pengurus',
   dkmPersetujuan: '/dkm/persetujuan',
+  donasiOnline: '/donasi',
 };
 
 export const DEFAULT_PROFILE = {

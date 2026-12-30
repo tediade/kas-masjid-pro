@@ -29,7 +29,7 @@ const SERVICES = [
   },
   {
     id: 'portal',
-    href: LINKS.dkmPersetujuan,
+    href: LINKS.login,
     icon: ShieldCheck,
     iconWrap: 'bg-surface-subtle text-on-surface-body',
     title: 'Portal Pengurus',
