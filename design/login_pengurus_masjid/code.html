@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Pengurus Masjid — Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-background flex flex-col justify-between relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Contextual Bar -->
+    <header class="w-full px-page-mobile md:px-page-desktop py-lg flex items-center justify-between gap-sm max-w-5xl mx-auto">
+      <a href="../transparansi-jamaah/TransparansiJamaah.html" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-surface border border-outline text-on-surface-body hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+        <i data-lucide="arrow-left" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Kembali ke Beranda</span>
+      </a>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Portal Pengurus</span>
+      </span>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 w-full px-page-mobile md:px-page-desktop py-lg flex items-center justify-center">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-lg">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-12 h-12 rounded-2xl bg-primary-container text-primary flex items-center justify-center">
+            <i data-lucide="landmark" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Masuk Pengurus Masjid</h1>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Akses panel keuangan Masjid Al-Ikhlas sesuai peran akun Anda.</p>
+          </div>
+        </div>
+
+        <!-- Role Quick Switcher (RBAC) -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pilih Peran Akses</span>
+          <div class="grid grid-cols-3 gap-xs bg-surface-subtle p-xs rounded-xl border border-outline" role="tablist" aria-label="Pilih peran pengurus">
+            <button type="button" id="role-bendahara" role="tab" aria-selected="true" onclick="selectRole(&#39;bendahara&#39;)" class="py-xs px-sm rounded-md bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Bendahara</span>
+            </button>
+            <button type="button" id="role-dkm" role="tab" aria-selected="false" onclick="selectRole(&#39;dkm&#39;)" class="py-xs px-sm rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Ketua DKM</span>
+            </button>
+            <button type="button" id="role-admin" role="tab" aria-selected="false" onclick="selectRole(&#39;admin&#39;)" class="py-xs px-sm rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Super Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form onsubmit="handleLogin(event)" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="login-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email atau No. WhatsApp</label>
+            <input id="login-email" type="text" required value="bendahara@alikhlas.or.id" class="w-full px-lg py-md rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary" placeholder="nama@alikhlas.or.id">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</label>
+            <div class="relative">
+              <input id="login-password" type="password" required value="Amanah2026!" class="w-full pl-lg pr-12 py-md rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary" placeholder="Masukkan kata sandi">
+              <button type="button" onclick="togglePassword()" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface p-xs">
+                <i id="eye-icon" data-lucide="eye" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm">
+            <label class="flex items-center gap-xs cursor-pointer select-none">
+              <input type="checkbox" checked class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Ingat perangkat ini</span>
+            </label>
+            <button type="button" onclick="showToast(&#39;Hubungi Super Admin (Ust. Farhan) untuk reset kata sandi.&#39;)" class="font-label text-label-sm text-primary hover:underline">
+              <span data-design-text-token="label-sm">Lupa sandi?</span>
+            </button>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="log-in" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            <span id="login-submit-label" class="font-label text-label-lg" data-design-text-token="label-lg">Masuk sebagai Bendahara</span>
+          </button>
+        </form>
+
+        <!-- Security Notice -->
+        <div class="pt-md border-t border-outline flex items-center justify-center gap-xs text-on-surface-muted">
+          <i data-lucide="lock" class="w-3.5 h-3.5 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Aktivitas login tercatat di Audit Log DKM</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-lg px-page-mobile text-center">
+      <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kas Masjid Pro • Masjid Al-Ikhlas Jakarta Selatan</p>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-lg py-sm rounded-xl shadow-md font-label text-label-md max-w-[calc(100vw-2rem)] text-center">
+      <span id="toast-msg" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    const roleConfig = {
+      bendahara: {
+        email: 'bendahara@alikhlas.or.id',
+        label: 'Masuk sebagai Bendahara',
+        target: '../panel-bendahara/PanelBendahara.html'
+      },
+      dkm: {
+        email: 'ketua.dkm@alikhlas.or.id',
+        label: 'Masuk sebagai Ketua DKM',
+        target: '../persetujuan-dkm/AntreanPersetujuanDKM.html'
+      },
+      admin: {
+        email: 'superadmin@alikhlas.or.id',
+        label: 'Masuk sebagai Super Admin',
+        target: '../super-admin/PanelSuperAdmin.html'
+      }
+    };
+
+    let activeRole = 'bendahara';
+
+    function selectRole(role) {
+      activeRole = role;
+      ['bendahara', 'dkm', 'admin'].forEach(r => {
+        const btn = document.getElementById('role-' + r);
+        const isSelected = r === role;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'py-xs px-sm rounded-md bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change'
+          : 'py-xs px-sm rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.getElementById('login-email').value = roleConfig[role].email;
+      document.getElementById('login-submit-label').textContent = roleConfig[role].label;
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      showToast('Berhasil masuk! Mengalihkan ke panel...');
+      setTimeout(() => {
+        window.location.href = roleConfig[activeRole].target;
+      }, 600);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

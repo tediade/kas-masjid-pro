@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Donasi Masuk (Split-View) — Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-30 bg-on-background/50 lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar (Desktop Pengurus + Mobile Drawer) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 -translate-x-full lg:static lg:translate-x-0 min-h-[1024px] w-64 bg-surface border-r border-outline flex flex-col justify-between shrink-0 transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg p-lg">
+        <!-- Brand & Collapse Toggle -->
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p class="font-title text-title-md text-on-surface leading-tight truncate" data-design-text-token="title-md">Kas Masjid Pro</p>
+              <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Masjid Al-Ikhlas</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Lipat atau buka sidebar" class="hidden lg:flex w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface items-center justify-center shrink-0">
+            <i data-lucide="panel-left-close" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Tutup menu" class="lg:hidden w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="x" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Menu Bendahara" class="flex flex-col gap-xs">
+          <a href="../panel-bendahara/PanelBendahara.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="wallet" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Ringkasan Kas</span>
+          </a>
+          <a href="#split-view" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-sm px-md py-sm rounded-xl bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <i data-lucide="scan-line" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="sidebar-label font-label text-label-md truncate" data-design-text-token="label-md">Verifikasi Donasi</span>
+            </div>
+            <span id="sidebar-queue-badge" class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="../persetujuan-dkm/AntreanPersetujuanDKM.html" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="check-square" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Persetujuan DKM</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Role Info -->
+      <div class="p-lg border-t border-outline">
+        <div class="bg-background rounded-xl border border-outline p-md flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SY</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Bpk. Surya</p>
+            <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Bendahara Masjid</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-page-mobile lg:px-page-desktop py-md flex flex-wrap items-center justify-between gap-sm lg:gap-lg">
+        <div class="flex items-center gap-sm min-w-0 flex-1">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Buka menu navigasi" class="lg:hidden w-9 h-9 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Verifikasi Donasi Masuk</h1>
+            <p class="font-body text-body-sm text-on-surface-muted hidden sm:block" data-design-text-token="body-sm">Cocokkan bukti transfer donatur dengan mutasi rekening bank, lalu kirim e-Kwitansi otomatis.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm lg:gap-md shrink-0">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span>Mutasi BSI Tersinkron</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Split-View Workspace -->
+      <main id="split-view" class="flex-1 p-page-mobile lg:p-page-desktop max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+        <!-- Left Pane (5 cols): Antrean Donasi Masuk -->
+        <section aria-labelledby="queue-title" class="lg:col-span-5 bg-surface rounded-2xl border border-outline shadow-sm flex flex-col overflow-hidden">
+          <div class="p-lg border-b border-outline flex items-center justify-between gap-sm">
+            <h2 id="queue-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Antrean Transfer Masuk</h2>
+            <span id="queue-count-pill" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full tabular-nums" data-design-text-token="label-sm">4 Menunggu</span>
+          </div>
+
+          <div class="divide-y divide-outline" id="donation-queue-list">
+            <!-- Queue items rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Right Pane (7 cols): Split Comparison Bukti Transfer vs Mutasi Rekening -->
+        <section aria-labelledby="detail-title" class="lg:col-span-7 bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-sm pb-md border-b border-outline">
+            <div>
+              <span id="detail-code" class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">INV-20261230-045</span>
+              <h2 id="detail-title" class="font-headline text-headline-md text-on-surface mt-xs" data-design-text-token="headline-md">Pencocokan Bukti &amp; Mutasi</h2>
+            </div>
+            <span id="detail-match-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+              <span>Nominal Cocok</span>
+            </span>
+          </div>
+
+          <!-- Side-by-Side Comparison Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <!-- Bukti Transfer Donatur -->
+            <div class="bg-background rounded-xl border border-outline p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bukti Unggahan Donatur</span>
+                <i data-lucide="image" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+              </div>
+              <div class="bg-surface rounded-xl border border-outline p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Nominal Tertera</span>
+                <p id="detail-donor-amt" class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp500.000</p>
+                <span id="detail-donor-name" class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Pengirim: Hamba Allah (Siti R.)</span>
+                <span id="detail-donor-program" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pos: Pembangunan Masjid</span>
+                <span id="detail-donor-time" class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">30 Des 2026, 08:42 WIB</span>
+              </div>
+            </div>
+
+            <!-- Mutasi Rekening Bank Syariah -->
+            <div class="bg-background rounded-xl border border-outline p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mutasi Rekening BSI</span>
+                <i data-lucide="landmark" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+              </div>
+              <div class="bg-surface rounded-xl border border-outline p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kredit Masuk</span>
+                <p id="detail-bank-amt" class="font-display text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">+Rp500.000</p>
+                <span id="detail-bank-ref" class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">TRSF E-BANKING CR / SITI R</span>
+                <span id="detail-bank-acct" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Rek. BSI 7123-4567-89</span>
+                <span id="detail-bank-time" class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">30 Des 2026, 08:43 WIB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catatan Verifikasi / Perbaikan -->
+          <div class="flex flex-col gap-xs">
+            <label for="verify-note" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Catatan Bendahara (Wajib jika Perlu Perbaikan)</label>
+            <input id="verify-note" type="text" class="w-full px-lg py-md rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary" placeholder="Contoh: Nominal pada struk buram, mohon unggah ulang bukti transfer.">
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md pt-xs">
+            <button type="button" onclick="verifyCurrent(false)" class="inline-flex items-center justify-center gap-sm py-md px-lg rounded-xl bg-danger-container text-on-danger-container hover:bg-danger hover:text-on-danger font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="alert-circle" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Perlu Perbaikan</span>
+            </button>
+
+            <button type="button" onclick="verifyCurrent(true)" class="inline-flex items-center justify-center gap-sm py-md px-lg rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="check-circle-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Valid &amp; Kirim e-Kwitansi</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-50 bg-on-surface text-surface px-lg py-sm rounded-xl shadow-md font-label text-label-md max-w-[calc(100vw-2rem)] text-center">
+      <span id="toast-msg" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    const queueData = [
+      {
+        id: 'INV-20261230-045',
+        donor: 'Hamba Allah (Siti R.)',
+        program: 'Pembangunan Masjid',
+        amt: 500000,
+        bankAmt: 500000,
+        time: '30 Des 2026, 08:42 WIB',
+        bankTime: '30 Des 2026, 08:43 WIB',
+        bankRef: 'TRSF E-BANKING CR / SITI R',
+        matched: true,
+        status: 'pending'
+      },
+      {
+        id: 'INV-20261230-044',
+        donor: 'Bpk. Hendra Wijaya',
+        program: 'Infaq Jumat',
+        amt: 250000,
+        bankAmt: 250000,
+        time: '30 Des 2026, 08:15 WIB',
+        bankTime: '30 Des 2026, 08:16 WIB',
+        bankRef: 'QRIS SETTLEMENT / HENDRA W',
+        matched: true,
+        status: 'pending'
+      },
+      {
+        id: 'INV-20261230-043',
+        donor: 'Ibu Ratna Dewi',
+        program: 'Anak Yatim & Sosial',
+        amt: 1000000,
+        bankAmt: 100000,
+        time: '29 Des 2026, 21:10 WIB',
+        bankTime: '29 Des 2026, 21:12 WIB',
+        bankRef: 'BI-FAST CR / RATNA D (Selisih)',
+        matched: false,
+        status: 'pending'
+      },
+      {
+        id: 'INV-20261230-041',
+        donor: 'Hamba Allah',
+        program: 'Zakat & Qurban',
+        amt: 2500000,
+        bankAmt: 2500000,
+        time: '29 Des 2026, 19:05 WIB',
+        bankTime: '29 Des 2026, 19:06 WIB',
+        bankRef: 'TRSF SYARIAH CR / M. RIZKI',
+        matched: true,
+        status: 'pending'
+      }
+    ];
+
+    let activeIndex = 0;
+    let sidebarCollapsed = false;
+
+    function formatRp(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleSidebar() {
+      sidebarCollapsed = !sidebarCollapsed;
+      const aside = document.getElementById('admin-sidebar');
+      aside.classList.toggle('w-64', !sidebarCollapsed);
+      aside.classList.toggle('w-20', sidebarCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => {
+        el.hidden = sidebarCollapsed;
+      });
+    }
+
+    function renderQueue() {
+      const list = document.getElementById('donation-queue-list');
+      list.innerHTML = '';
+      let pendingCount = 0;
+
+      queueData.forEach((item, idx) => {
+        if (item.status === 'pending') pendingCount++;
+        const isActive = idx === activeIndex;
+        let badge = '';
+        if (item.status === 'valid') {
+          badge = '<span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Valid</span>';
+        } else if (item.status === 'fix') {
+          badge = '<span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Perbaikan</span>';
+        } else if (!item.matched) {
+          badge = '<span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Selisih</span>';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => { activeIndex = idx; renderQueue(); renderDetail(); };
+        btn.className = `w-full text-left p-lg flex items-center justify-between gap-md transition-colors duration-state-change ${isActive ? 'bg-primary-container' : 'bg-surface hover:bg-background'}`;
+        btn.innerHTML = `
+          <div class="min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">${item.id}</span>
+              ${badge}
+            </div>
+            <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">${item.donor}</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">${item.program}</p>
+          </div>
+          <span class="font-label text-label-lg text-primary tabular-nums shrink-0" data-design-text-token="label-lg">${formatRp(item.amt)}</span>
+        `;
+        list.appendChild(btn);
+      });
+
+      document.getElementById('sidebar-queue-badge').textContent = pendingCount;
+      document.getElementById('queue-count-pill').textContent = `${pendingCount} Menunggu`;
+    }
+
+    function renderDetail() {
+      const item = queueData[activeIndex];
+      document.getElementById('detail-code').textContent = item.id;
+      document.getElementById('detail-donor-amt').textContent = formatRp(item.amt);
+      document.getElementById('detail-donor-name').textContent = `Pengirim: ${item.donor}`;
+      document.getElementById('detail-donor-program').textContent = `Pos: ${item.program}`;
+      document.getElementById('detail-donor-time').textContent = item.time;
+
+      document.getElementById('detail-bank-amt').textContent = '+' + formatRp(item.bankAmt);
+      document.getElementById('detail-bank-ref').textContent = item.bankRef;
+      document.getElementById('detail-bank-time').textContent = item.bankTime;
+
+      const matchBadge = document.getElementById('detail-match-badge');
+      if (item.matched) {
+        matchBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        matchBadge.innerHTML = '<span>Nominal Cocok</span>';
+      } else {
+        matchBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm';
+        matchBadge.innerHTML = '<span>Perlu Cek Selisih</span>';
+      }
+      document.getElementById('verify-note').value = '';
+    }
+
+    function verifyCurrent(isValid) {
+      const item = queueData[activeIndex];
+      if (isValid) {
+        item.status = 'valid';
+        showToast(`${item.id} Valid! e-Kwitansi PDF dikirim ke WhatsApp donatur.`);
+      } else {
+        item.status = 'fix';
+        showToast(`${item.id} ditandai Perlu Perbaikan. Notifikasi dikirim.`);
+      }
+      renderQueue();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQueue();
+      renderDetail();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

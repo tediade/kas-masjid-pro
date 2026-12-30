@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Masjid Al-Ikhlas | Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-background flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar Website -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop py-md flex items-center justify-between gap-sm">
+        <a href="#beranda" class="flex items-center gap-sm min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <p id="nav-mosque-name" class="font-title text-title-md text-on-surface leading-tight truncate" data-design-text-token="title-md">Masjid Al-Ikhlas</p>
+            <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Portal Resmi Jamaah</p>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi desktop jamaah" class="hidden md:flex items-center gap-lg">
+          <a href="#beranda" class="font-label text-label-md text-primary" data-design-text-token="label-md">Beranda</a>
+          <a href="../transparansi-jamaah/TransparansiJamaah.html" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Transparansi Kas</a>
+          <a href="#kegiatan" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Kegiatan</a>
+          <a href="../donasi-online/FormDonasiOnline.html" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Donasi</a>
+          <a href="../profil-kontak/ProfilKontakMasjid.html" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Profil &amp; Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden lg:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Terverifikasi DKM</span>
+          </span>
+          <a href="../login-pengurus/LoginPengurus.html" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-surface border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <i data-lucide="log-in" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Login Pengurus</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop pt-lg md:pt-xl pb-12 flex flex-col gap-2xl">
+
+      <!-- 1. Hero Beranda Website -->
+      <section id="beranda" aria-labelledby="beranda-headline" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+        <!-- Kiri: Sambutan & CTA Utama -->
+        <div class="lg:col-span-7 bg-surface rounded-2xl border border-outline shadow-sm p-xl md:p-2xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center gap-xs self-start px-md py-xs rounded-full bg-primary-container text-on-primary-container">
+              <span class="w-2 h-2 rounded-full bg-emerald-accent inline-block" aria-hidden="true"></span>
+              <span id="beranda-badge" class="font-label text-label-sm" data-design-text-token="label-sm">Portal Resmi Masjid Al-Ikhlas Kota Baru</span>
+            </div>
+
+            <h1 id="beranda-headline" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight" data-design-text-token="display-lg">
+              Rumah Ibadah Nyaman, Pengelolaan Amanah &amp; Terbuka.
+            </h1>
+
+            <p id="beranda-desc" class="font-body text-body-md text-on-surface-body leading-relaxed" data-design-text-token="body-md">
+              Pusat ibadah, pendidikan Al-Qur&#39;an, dan pemberdayaan ekonomi umat yang dikelola secara profesional dan transparan oleh DKM Masjid Al-Ikhlas.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-sm pt-xs">
+              <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../donasi-online/FormDonasiOnline.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                <i data-lucide="heart-handshake" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Salurkan Infaq</span>
+              </a>
+              <a href="../transparansi-jamaah/TransparansiJamaah.html" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-xl bg-background border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Transparansi Kas</span>
+              </a>
+              <a href="../profil-kontak/ProfilKontakMasjid.html" class="inline-flex items-center justify-center gap-xs px-lg py-md rounded-xl bg-surface border border-outline-strong text-on-surface-body hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                <i data-lucide="info" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Profil Masjid</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat -->
+          <div class="grid grid-cols-3 gap-md pt-lg border-t border-outline">
+            <div class="flex flex-col gap-xs">
+              <span id="beranda-kapasitas" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">850 Jamaah</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kapasitas sholat</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Rp128,4 Jt</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Saldo kas aktif</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">3 Program</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sedang berjalan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Foto Masjid & Jadwal Sholat Ringkas -->
+        <div class="lg:col-span-5 flex flex-col gap-md">
+          <div class="bg-surface rounded-2xl border border-outline shadow-sm overflow-hidden">
+            <img src="images/image_1.png" alt="Tampak depan Masjid Al-Ikhlas Kota Baru di pagi hari" class="w-full h-52 object-cover">
+            <div class="p-lg flex items-center justify-between gap-sm">
+              <div class="min-w-0">
+                <p id="beranda-card-mosque" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Masjid Al-Ikhlas Kota Baru</p>
+                <p id="beranda-card-address" class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Jl. Merdeka No. 45, Kec. Kota Baru</p>
+              </div>
+              <a href="../profil-kontak/ProfilKontakMasjid.html#hubungi" class="px-md py-xs rounded-xl bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Lokasi</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Jadwal Sholat Hari Ini -->
+          <article class="flex-1 bg-primary-hover text-on-primary rounded-2xl shadow-sm p-lg flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <i data-lucide="clock" class="w-4 h-4 stroke-[1.75] text-primary-container" aria-hidden="true"></i>
+                <span class="font-label text-label-md text-primary-container" data-design-text-token="label-md">Jadwal Sholat Hari Ini</span>
+              </div>
+              <span id="beranda-prayer-region" class="font-label text-label-sm text-on-primary/90 truncate" data-design-text-token="label-sm">Kota Baru</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-xs text-center">
+              <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 py-sm px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Subuh</span>
+                <span id="beranda-subuh" class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">04:28</span>
+              </div>
+              <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 py-sm px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Dzuhur</span>
+                <span id="beranda-dzuhur" class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">11:55</span>
+              </div>
+              <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 py-sm px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Ashar</span>
+                <span id="beranda-ashar" class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">15:18</span>
+              </div>
+              <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 py-sm px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Maghrib</span>
+                <span id="beranda-maghrib" class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">18:02</span>
+              </div>
+              <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 py-sm px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Isya</span>
+                <span id="beranda-isya" class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">19:16</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Ringkasan Kas & Program Unggulan -->
+      <section aria-labelledby="kas-program-title" class="flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h2 id="kas-program-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Transparansi Kas &amp; Program Unggulan</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Laporan dana umat real-time dan program pembangunan yang sedang berjalan.</p>
+          </div>
+          <a href="../transparansi-jamaah/TransparansiJamaah.html" class="inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Lihat Laporan Kas Lengkap</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <!-- Saldo Kas -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Total Saldo Kas Terverifikasi</span>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">Rp128.450.000</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Diperbarui otomatis setiap transaksi diverifikasi oleh Bendahara &amp; Ketua DKM.</p>
+            </div>
+            <div class="pt-md border-t border-outline flex items-center justify-between text-body-sm">
+              <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Masuk Bulan Ini</span>
+              <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">+Rp18.250.000</span>
+            </div>
+          </article>
+
+          <!-- Program 1 -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Renovasi</span>
+                <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">76%</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Renovasi Atap &amp; Tempat Wudhu</h3>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full bg-primary rounded-full w-3/4"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Terkumpul Rp38.000.000 dari target Rp50.000.000</p>
+            </div>
+            <a href="../donasi-online/FormDonasiOnline.html" class="self-start inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+              <span data-design-text-token="label-md">Infaq Program Ini</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <!-- Program 2 -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Sosial</span>
+                <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">62%</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Santunan Yatim &amp; Dhuafa Bulanan</h3>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full bg-amber-accent rounded-full w-3/5"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Terkumpul Rp15.500.000 dari target Rp25.000.000</p>
+            </div>
+            <a href="../donasi-online/FormDonasiOnline.html" class="self-start inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+              <span data-design-text-token="label-md">Infaq Program Ini</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Agenda Kajian & Kegiatan Masjid -->
+      <section id="kegiatan" aria-labelledby="kegiatan-title" class="flex flex-col gap-md">
+        <div>
+          <h2 id="kegiatan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Agenda Kajian &amp; Kegiatan Pekan Ini</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Terbuka untuk seluruh jamaah dan keluarga di lingkungan Kota Baru.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-sm">
+            <span class="self-start px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Ahad • 05:30 WIB</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kajian Tafsir Al-Qur&#39;an</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Bersama Ust. Salman Al-Farisi di Ruang Utama Masjid. Tersedia sarapan bersama jamaah.</p>
+          </article>
+
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-sm">
+            <span class="self-start px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Selasa &amp; Kamis • 16:00 WIB</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">TPA &amp; Tahfidz Anak</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pembinaan baca tulis Al-Qur&#39;an, hafalan juz 30, dan adab islami untuk usia 5–12 tahun.</p>
+          </article>
+
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-sm">
+            <span class="self-start px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Jumat • 11:30 WIB</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Jumat Berkah &amp; Laporan Kas</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pembacaan laporan kas mingguan DKM sebelum khutbah dan pembagian paket makan siang.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Layanan Cepat Portal Masjid -->
+      <section aria-labelledby="layanan-title" class="flex flex-col gap-md">
+        <h2 id="layanan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Akses Cepat Layanan Masjid</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <a href="../donasi-online/FormDonasiOnline.html" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col gap-sm hover:border-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center">
+              <i data-lucide="qr-code" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Infaq &amp; QRIS Online</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Salurkan infaq dan lacak status verifikasi.</p>
+          </a>
+
+          <a href="../transparansi-jamaah/TransparansiJamaah.html" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col gap-sm hover:border-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center">
+              <i data-lucide="file-spreadsheet" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mutasi &amp; Nota Kas</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Periksa arus kas masuk, keluar, dan bukti nota.</p>
+          </a>
+
+          <a href="../profil-kontak/ProfilKontakMasjid.html" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col gap-sm hover:border-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Profil &amp; Pengurus DKM</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Lihat visi misi, fasilitas, dan bagan pengurus.</p>
+          </a>
+
+          <a href="../login-pengurus/LoginPengurus.html" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col gap-sm hover:border-primary transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-xl bg-surface-subtle text-on-surface-body flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Portal Pengurus</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Login Bendahara, Ketua DKM, atau Super Admin.</p>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="bg-surface border-t border-outline pb-20 md:pb-0">
+      <div class="w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <span id="footer-mosque-name" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">DKM Masjid Al-Ikhlas</span>
+          </div>
+          <p id="footer-mosque-address" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jl. Merdeka No. 45 • Portal Transparansi Kas Masjid Pro</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <a href="../transparansi-jamaah/TransparansiJamaah.html" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Transparansi Kas</a>
+          <a href="../donasi-online/FormDonasiOnline.html" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Donasi Online</a>
+          <a href="../profil-kontak/ProfilKontakMasjid.html" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Profil &amp; Kontak</a>
+          <a href="../login-pengurus/LoginPengurus.html" class="inline-flex items-center gap-xs font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span>Login Pengurus</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar (Publik Mobile) -->
+    <nav aria-label="Navigasi utama jamaah" class="md:hidden fixed bottom-0 left-0 right-0 w-full z-30 bg-surface border-t border-outline px-md py-sm grid grid-cols-4 gap-xs">
+      <a href="#beranda" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-primary">
+        <i data-lucide="home" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Beranda</span>
+      </a>
+      <a href="../transparansi-jamaah/TransparansiJamaah.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="bar-chart-3" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Kas</span>
+      </a>
+      <a href="../donasi-online/FormDonasiOnline.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="heart-handshake" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Donasi</span>
+      </a>
+      <a href="../profil-kontak/ProfilKontakMasjid.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function hydrateBerandaFromSuperAdmin() {
+      try {
+        const raw = localStorage.getItem('kasMasjidProfilConfig');
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+        if (cfg.mosqueName) {
+          setText('nav-mosque-name', cfg.mosqueName);
+          setText('beranda-badge', 'Portal Resmi ' + cfg.mosqueName);
+          setText('beranda-card-mosque', cfg.mosqueName);
+          setText('footer-mosque-name', 'DKM ' + cfg.mosqueName);
+        }
+        setText('beranda-desc', cfg.mosqueDesc);
+        setText('beranda-kapasitas', cfg.capacity);
+        setText('beranda-card-address', cfg.address);
+        if (cfg.address) {
+          setText('footer-mosque-address', cfg.address + ' • Portal Transparansi Kas Masjid Pro');
+        }
+        if (cfg.prayerTimes) {
+          const stripWib = (t) => (t || '').replace(/\s*WIB/i, '');
+          setText('beranda-prayer-region', cfg.prayerTimes.region);
+          setText('beranda-subuh', stripWib(cfg.prayerTimes.subuh));
+          setText('beranda-dzuhur', stripWib(cfg.prayerTimes.dzuhur));
+          setText('beranda-ashar', stripWib(cfg.prayerTimes.ashar));
+          setText('beranda-maghrib', stripWib(cfg.prayerTimes.maghrib));
+          setText('beranda-isya', stripWib(cfg.prayerTimes.isya));
+        }
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateBerandaFromSuperAdmin();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

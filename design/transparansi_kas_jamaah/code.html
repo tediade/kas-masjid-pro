@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transparansi Kas Jamaah — Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[884px] w-full bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navbar Website -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop py-md flex items-center justify-between gap-sm">
+        <a href="#beranda" class="flex items-center gap-sm min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Masjid Al-Ikhlas</p>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Transparansi Kas Umat</p>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi desktop jamaah" class="hidden md:flex items-center gap-lg">
+          <a href="#beranda" class="font-label text-label-md text-primary" data-design-text-token="label-md">Beranda</a>
+          <a href="#program" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Program</a>
+          <a href="#mutasi" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Mutasi</a>
+          <a href="../donasi-online/FormDonasiOnline.html" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Donasi</a>
+          <a href="#laporan" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Laporan</a>
+          <a href="../profil-kontak/ProfilKontakMasjid.html" class="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Profil &amp; Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden lg:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Terverifikasi DKM</span>
+          </span>
+          <a href="../login-pengurus/LoginPengurus.html" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-surface border border-outline-strong text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+            <i data-lucide="log-in" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Login Pengurus</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop pt-lg md:pt-xl pb-12 flex flex-col gap-2xl">
+
+      <!-- 1. Website Hero & Saldo Real-Time -->
+      <section id="beranda" aria-labelledby="hero-headline" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+        <!-- Hero Intro Website -->
+        <div class="lg:col-span-7 bg-surface rounded-2xl border border-outline shadow-sm p-xl md:p-2xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center gap-xs self-start px-md py-xs rounded-full bg-primary-container text-on-primary-container">
+              <span class="w-2 h-2 rounded-full bg-emerald-accent inline-block" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Portal Resmi Transparansi Keuangan Masjid</span>
+            </div>
+
+            <h1 id="hero-headline" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface leading-tight" data-design-text-token="display-lg">
+              Transparansi Amanah, Kemakmuran Umat.
+            </h1>
+
+            <p class="font-body text-body-md text-on-surface-body leading-relaxed" data-design-text-token="body-md">
+              Pantau pemasukan dan pengeluaran kas Masjid Al-Ikhlas secara langsung, periksa bukti nota setiap transaksi, dan salurkan infaq terbaik Anda dengan mudah.
+            </p>
+
+            <!-- CTA Utama Website -->
+            <div class="flex flex-wrap items-center gap-sm pt-xs">
+              <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../donasi-online/FormDonasiOnline.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <i data-lucide="heart-handshake" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Salurkan Infaq</span>
+              </a>
+              <a href="#mutasi" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-xl bg-background border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                <i data-lucide="file-search" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Mutasi</span>
+              </a>
+              <a href="../login-pengurus/LoginPengurus.html" class="inline-flex items-center justify-center gap-xs px-lg py-md rounded-xl bg-surface border border-outline-strong text-on-surface-body hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                <i data-lucide="shield" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Portal Pengurus</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pilar Kepercayaan -->
+          <div class="grid grid-cols-3 gap-md pt-lg border-t border-outline">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">100% Terbuka</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Nota &amp; mutasi publik</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">3 Program</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pembangunan aktif</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Audit DKM</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Verifikasi berlapis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Saldo Real-Time -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-primary-hover text-on-primary rounded-2xl shadow-sm p-xl flex flex-col justify-between gap-lg">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span id="hero-saldo-title" class="font-label text-label-md text-primary-container" data-design-text-token="label-md">Total Saldo Kas Real-Time</span>
+              <span role="status" aria-label="Pembaruan langsung aktif" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-accent inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+              </span>
+            </div>
+
+            <p class="font-display text-display-lg-mobile md:text-display-lg text-on-primary tabular-nums" data-design-text-token="display-lg-mobile">Rp128.450.000</p>
+
+            <div class="flex items-center gap-xs text-primary-container">
+              <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Diperbarui 30 Des 2026, 09:15 WIB</span>
+            </div>
+          </div>
+
+          <!-- Rincian 4 Pos Dana -->
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Kas Operasional</span>
+              <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">Rp42.850.000</span>
+            </div>
+            <div class="bg-on-primary/10 rounded-xl border border-on-primary/25 p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Dana Pembangunan</span>
+              <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">Rp54.200.000</span>
+            </div>
+            <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Sosial / Yatim</span>
+              <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">Rp19.900.000</span>
+            </div>
+            <div class="bg-on-primary/10 rounded-xl border border-on-primary/15 p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Zakat &amp; Qurban</span>
+              <span class="font-title text-title-md text-on-primary tabular-nums" data-design-text-token="title-md">Rp11.500.000</span>
+            </div>
+          </div>
+
+          <!-- Tautan Lacak Donasi -->
+          <a href="../donasi-online/FormDonasiOnline.html" class="w-full inline-flex items-center justify-between px-lg py-md rounded-xl bg-surface text-on-surface hover:bg-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Lacak Status Donasi Anda</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75] text-primary" aria-hidden="true"></i>
+          </a>
+        </article>
+      </section>
+
+      <!-- 2. Grafik Arus Kas Interaktif -->
+      <section aria-labelledby="arus-kas-title" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="arus-kas-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Arus Kas Masjid</h2>
+          <div class="inline-flex rounded-xl bg-surface-subtle p-xs border border-outline" role="tablist" aria-label="Periode grafik arus kas">
+            <button type="button" id="tab-bulanan" role="tab" aria-selected="true" onclick="setChartMode(&#39;bulanan&#39;)" class="px-md py-xs rounded-md bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Bulanan</span>
+            </button>
+            <button type="button" id="tab-tahunan" role="tab" aria-selected="false" onclick="setChartMode(&#39;tahunan&#39;)" class="px-md py-xs rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Tahunan</span>
+            </button>
+          </div>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-lg">
+          <!-- Ringkasan Periode Terpilih -->
+          <div class="flex items-center justify-between gap-sm pb-md border-b border-outline">
+            <div class="flex flex-col gap-xs">
+              <span id="chart-period-label" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Desember 2026</span>
+              <div class="flex items-center gap-lg">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pemasukan</span>
+                  <span id="chart-in-val" class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">+Rp38.450.000</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pengeluaran</span>
+                  <span id="chart-out-val" class="font-label text-label-lg text-danger tabular-nums" data-design-text-token="label-lg">-Rp21.320.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bar Chart Interaktif -->
+          <div id="chart-bars" class="grid grid-cols-6 gap-sm items-end h-36 pt-md">
+            <!-- Diisi oleh JS agar interaktif saat diklik -->
+          </div>
+
+          <!-- Legenda -->
+          <div class="flex items-center justify-center gap-xl pt-xs">
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pemasukan</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-accent inline-block"></span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pengeluaran</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Progress Program / Pembangunan -->
+      <section id="program" aria-labelledby="program-title" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="program-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Program &amp; Pembangunan</h2>
+          <span class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-sm py-xs rounded-full shrink-0" data-design-text-token="label-sm">3 Aktif</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <!-- Program 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Renovasi Atap &amp; Plafon</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Terkumpul Rp108.400.000 dari Rp150.000.000</p>
+                </div>
+                <span class="font-label text-label-md text-on-secondary-container bg-secondary-container px-sm py-xs rounded-full tabular-nums shrink-0" data-design-text-token="label-md">72%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progres Renovasi Atap 72%">
+                <div class="h-full rounded-full bg-amber-accent" style="width: 72%;"></div>
+              </div>
+            </div>
+            <a href="../donasi-online/FormDonasiOnline.html" class="inline-flex items-center justify-between pt-sm border-t border-outline font-label text-label-sm text-primary hover:underline">
+              <span data-design-text-token="label-sm">Infaq Program Ini</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <!-- Program 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pembelian Karpet Saf Utama</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Terkumpul Rp34.000.000 dari Rp40.000.000</p>
+                </div>
+                <span class="font-label text-label-md text-on-primary-container bg-primary-container px-sm py-xs rounded-full tabular-nums shrink-0" data-design-text-token="label-md">85%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Progres Pembelian Karpet 85%">
+                <div class="h-full rounded-full bg-primary" style="width: 85%;"></div>
+              </div>
+            </div>
+            <a href="../donasi-online/FormDonasiOnline.html" class="inline-flex items-center justify-between pt-sm border-t border-outline font-label text-label-sm text-primary hover:underline">
+              <span data-design-text-token="label-sm">Infaq Program Ini</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <!-- Program 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Santunan Yatim Ramadhan</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Terkumpul Rp23.000.000 dari Rp50.000.000</p>
+                </div>
+                <span class="font-label text-label-md text-on-secondary-container bg-secondary-container px-sm py-xs rounded-full tabular-nums shrink-0" data-design-text-token="label-md">46%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100" aria-label="Progres Santunan Yatim 46%">
+                <div class="h-full rounded-full bg-amber-accent" style="width: 46%;"></div>
+              </div>
+            </div>
+            <a href="../donasi-online/FormDonasiOnline.html" class="inline-flex items-center justify-between pt-sm border-t border-outline font-label text-label-sm text-primary hover:underline">
+              <span data-design-text-token="label-sm">Infaq Program Ini</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Mutasi Kas Terbuka -->
+      <section id="mutasi" aria-labelledby="mutasi-title" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="mutasi-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Mutasi Kas Terbuka</h2>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Desember 2026</span>
+        </div>
+
+        <!-- Filter Jenis & Kategori -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <button type="button" data-filter="all" onclick="filterMutasi(&#39;all&#39;)" class="filter-chip px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Semua</span>
+            </button>
+            <button type="button" data-filter="in" onclick="filterMutasi(&#39;in&#39;)" class="filter-chip px-md py-xs rounded-full bg-surface border border-outline text-on-surface-body font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Masuk</span>
+            </button>
+            <button type="button" data-filter="out" onclick="filterMutasi(&#39;out&#39;)" class="filter-chip px-md py-xs rounded-full bg-surface border border-outline text-on-surface-body font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Keluar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Transaksi Terbuka -->
+        <div class="bg-surface rounded-2xl border border-outline shadow-sm divide-y divide-outline" id="mutasi-list">
+          <!-- Item 1 -->
+          <div class="mutasi-row p-lg flex items-center justify-between gap-md" data-type="in">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Infaq Kotak Amal Jumat</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">26 Des 2026 • Kas Operasional</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">+Rp4.250.000</span>
+              <button type="button" onclick="openNotaModal(&#39;Infaq Kotak Amal Jumat&#39;, &#39;26 Des 2026&#39;, &#39;+Rp4.250.000&#39;, &#39;Berita Acara Penghitungan Kotak Amal #BA-1226&#39;)" class="inline-flex items-center gap-xs text-primary hover:underline font-label text-label-sm">
+                <i data-lucide="receipt" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Lihat Nota</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="mutasi-row p-lg flex items-center justify-between gap-md" data-type="out">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-danger-container text-danger flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Material Baja Ringan Atap</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">24 Des 2026 • Pembangunan</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="font-label text-label-lg text-danger tabular-nums" data-design-text-token="label-lg">-Rp8.750.000</span>
+              <button type="button" onclick="openNotaModal(&#39;Material Baja Ringan Atap&#39;, &#39;24 Des 2026&#39;, &#39;-Rp8.750.000&#39;, &#39;Faktur Toko Besi Berkah #INV-8841 (Disetujui Ketua DKM)&#39;)" class="inline-flex items-center gap-xs text-primary hover:underline font-label text-label-sm">
+                <i data-lucide="receipt" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Lihat Nota</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="mutasi-row p-lg flex items-center justify-between gap-md" data-type="in">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Donasi QRIS — Hamba Allah</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">23 Des 2026 • Pembangunan</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="font-label text-label-lg text-primary tabular-nums" data-design-text-token="label-lg">+Rp1.500.000</span>
+              <button type="button" onclick="openNotaModal(&#39;Donasi QRIS — Hamba Allah&#39;, &#39;23 Des 2026&#39;, &#39;+Rp1.500.000&#39;, &#39;Mutasi QRIS Bank Syariah #QR-90421&#39;)" class="inline-flex items-center gap-xs text-primary hover:underline font-label text-label-sm">
+                <i data-lucide="receipt" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Lihat Nota</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="mutasi-row p-lg flex items-center justify-between gap-md" data-type="out">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-danger-container text-danger flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Tagihan Listrik &amp; PDAM</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">20 Des 2026 • Kas Operasional</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="font-label text-label-lg text-danger tabular-nums" data-design-text-token="label-lg">-Rp1.180.000</span>
+              <button type="button" onclick="openNotaModal(&#39;Tagihan Listrik &amp; PDAM&#39;, &#39;20 Des 2026&#39;, &#39;-Rp1.180.000&#39;, &#39;Struk Pembayaran PLN &amp; PDAM #PLN-202612&#39;)" class="inline-flex items-center gap-xs text-primary hover:underline font-label text-label-sm">
+                <i data-lucide="receipt" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Lihat Nota</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Pusat Unduhan Laporan -->
+      <section id="laporan" aria-labelledby="laporan-title" class="flex flex-col gap-md">
+        <h2 id="laporan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pusat Unduhan Laporan</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">LPJ Bulanan Des 2026</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">PDF Siap Cetak A4 • 420 KB</p>
+              </div>
+            </div>
+            <button type="button" onclick="showToast(&#39;Menyiapkan LPJ Bulanan Desember 2026 (PDF)...&#39;)" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+              <i data-lucide="download" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Unduh</span>
+            </button>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-2xl border border-outline shadow-sm p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Laporan Kas Jumat</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">26 Des 2026 • Siap Tempel Mading</p>
+              </div>
+            </div>
+            <button type="button" onclick="showToast(&#39;Menyiapkan Laporan Kas Jumat 26 Des 2026 (PDF)...&#39;)" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change shrink-0">
+              <i data-lucide="download" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Unduh</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="bg-surface border-t border-outline pb-20 md:pb-0">
+      <div class="w-full max-w-5xl mx-auto px-page-mobile md:px-page-desktop py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">DKM Masjid Al-Ikhlas</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jl. Merdeka No. 45 • Portal Transparansi Kas Masjid Pro</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <a href="#program" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Program</a>
+          <a href="#mutasi" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Mutasi Kas</a>
+          <a href="../donasi-online/FormDonasiOnline.html" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Donasi Online</a>
+          <a href="../profil-kontak/ProfilKontakMasjid.html" class="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change" data-design-text-token="label-sm">Profil &amp; Kontak</a>
+          <a href="../login-pengurus/LoginPengurus.html" class="inline-flex items-center gap-xs font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span>Login Pengurus</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar (Publik Mobile) -->
+    <nav aria-label="Navigasi utama jamaah" class="md:hidden fixed bottom-0 left-0 right-0 w-full z-30 bg-surface border-t border-outline px-md py-sm grid grid-cols-4 gap-xs">
+      <a href="#beranda" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-primary">
+        <i data-lucide="home" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Beranda</span>
+      </a>
+      <a href="#mutasi" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="arrow-left-right" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mutasi</span>
+      </a>
+      <a href="../donasi-online/FormDonasiOnline.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="heart-handshake" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Donasi</span>
+      </a>
+      <a href="#laporan" class="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <i data-lucide="file-down" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Laporan</span>
+      </a>
+    </nav>
+
+    <!-- Modal Pratinjau Bukti Nota -->
+    <div id="nota-modal" hidden class="fixed inset-0 z-40 bg-on-background/50 flex items-end sm:items-center justify-center p-lg" role="dialog" aria-modal="true" aria-labelledby="nota-modal-title">
+      <div class="bg-surface rounded-2xl border border-outline shadow-lg w-full max-w-sm p-xl flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Bukti Nota Terverifikasi</span>
+            <h3 id="nota-modal-title" class="font-title text-title-md text-on-surface mt-xs" data-design-text-token="title-md">Detail Transaksi</h3>
+          </div>
+          <button type="button" onclick="closeNotaModal()" aria-label="Tutup pratinjau nota" class="w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="bg-background rounded-xl border border-outline p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span id="nota-date" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm"></span>
+            <span id="nota-amount" class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg"></span>
+          </div>
+          <p id="nota-ref" class="font-mono text-mono-sm text-on-surface-body" data-design-text-token="mono-sm"></p>
+        </div>
+        <button type="button" onclick="closeNotaModal()" class="w-full py-md rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Tutup Pratinjau</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi Ringkas -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-lg py-sm rounded-xl shadow-md font-label text-label-md max-w-[calc(100vw-2rem)] text-center">
+      <span id="toast-msg" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    const chartData = {
+      bulanan: [
+        { label: 'Jul', full: 'Juli 2026', in: 29400000, out: 18200000 },
+        { label: 'Agt', full: 'Agustus 2026', in: 33100000, out: 22400000 },
+        { label: 'Sep', full: 'September 2026', in: 27800000, out: 16900000 },
+        { label: 'Okt', full: 'Oktober 2026', in: 35600000, out: 19800000 },
+        { label: 'Nov', full: 'November 2026', in: 31200000, out: 24100000 },
+        { label: 'Des', full: 'Desember 2026', in: 38450000, out: 21320000 }
+      ],
+      tahunan: [
+        { label: '2021', full: 'Tahun 2021', in: 245000000, out: 198000000 },
+        { label: '2022', full: 'Tahun 2022', in: 289000000, out: 215000000 },
+        { label: '2023', full: 'Tahun 2023', in: 342000000, out: 264000000 },
+        { label: '2024', full: 'Tahun 2024', in: 398000000, out: 291000000 },
+        { label: '2025', full: 'Tahun 2025', in: 421000000, out: 318000000 },
+        { label: '2026', full: 'Tahun 2026', in: 468500000, out: 340050000 }
+      ]
+    };
+
+    let currentMode = 'bulanan';
+    let activeIdx = 5;
+
+    function formatRp(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function renderChart() {
+      const data = chartData[currentMode];
+      const maxVal = Math.max(...data.map(d => Math.max(d.in, d.out)));
+      const container = document.getElementById('chart-bars');
+      container.innerHTML = '';
+
+      data.forEach((item, idx) => {
+        const inH = Math.max(16, Math.round((item.in / maxVal) * 100));
+        const outH = Math.max(12, Math.round((item.out / maxVal) * 100));
+        const isSelected = idx === activeIdx;
+
+        const col = document.createElement('button');
+        col.type = 'button';
+        col.onclick = () => { activeIdx = idx; renderChart(); };
+        col.className = 'flex flex-col items-center gap-xs h-full justify-end focus:outline-none';
+        col.setAttribute('aria-label', `${item.full}: Pemasukan ${formatRp(item.in)}, Pengeluaran ${formatRp(item.out)}`);
+
+        col.innerHTML = `
+          <div class="w-full flex items-end justify-center gap-xs h-24 px-xs rounded-lg ${isSelected ? 'bg-background' : ''}">
+            <div class="w-2.5 rounded-t-sm ${isSelected ? 'bg-primary' : 'bg-primary/50'}" style="height: ${inH}%"></div>
+            <div class="w-2.5 rounded-t-sm ${isSelected ? 'bg-rose-accent' : 'bg-rose-accent/50'}" style="height: ${outH}%"></div>
+          </div>
+          <span class="font-label text-label-sm tabular-nums ${isSelected ? 'text-on-surface' : 'text-on-surface-muted'}" data-design-text-token="label-sm">${item.label}</span>
+        `;
+        container.appendChild(col);
+      });
+
+      const active = data[activeIdx];
+      document.getElementById('chart-period-label').textContent = active.full;
+      document.getElementById('chart-in-val').textContent = '+' + formatRp(active.in);
+      document.getElementById('chart-out-val').textContent = '-' + formatRp(active.out);
+    }
+
+    function setChartMode(mode) {
+      currentMode = mode;
+      activeIdx = 5;
+      const tabBulanan = document.getElementById('tab-bulanan');
+      const tabTahunan = document.getElementById('tab-tahunan');
+      if (mode === 'bulanan') {
+        tabBulanan.className = 'px-md py-xs rounded-md bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change';
+        tabTahunan.className = 'px-md py-xs rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change';
+        tabBulanan.setAttribute('aria-selected', 'true');
+        tabTahunan.setAttribute('aria-selected', 'false');
+      } else {
+        tabTahunan.className = 'px-md py-xs rounded-md bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change';
+        tabBulanan.className = 'px-md py-xs rounded-md text-on-surface-body font-label text-label-sm transition-colors duration-state-change';
+        tabTahunan.setAttribute('aria-selected', 'true');
+        tabBulanan.setAttribute('aria-selected', 'false');
+      }
+      renderChart();
+    }
+
+    function filterMutasi(type) {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const isMatch = btn.dataset.filter === type;
+        btn.className = isMatch
+          ? 'filter-chip px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'filter-chip px-md py-xs rounded-full bg-surface border border-outline text-on-surface-body font-label text-label-sm transition-colors duration-state-change';
+      });
+      document.querySelectorAll('.mutasi-row').forEach(row => {
+        row.hidden = type !== 'all' && row.dataset.type !== type;
+      });
+    }
+
+    function openNotaModal(title, date, amount, ref) {
+      document.getElementById('nota-modal-title').textContent = title;
+      document.getElementById('nota-date').textContent = date;
+      document.getElementById('nota-amount').textContent = amount;
+      document.getElementById('nota-ref').textContent = ref;
+      document.getElementById('nota-modal').hidden = false;
+    }
+
+    function closeNotaModal() {
+      document.getElementById('nota-modal').hidden = true;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChart();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Super Admin &amp; Pengaturan — Kas Masjid Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#047857',
+        'primary-hover': '#065F46',
+        'on-primary': '#FFFFFF',
+        'emerald-accent': '#059669',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#065F46',
+        'secondary': '#B45309',
+        'on-secondary': '#FFFFFF',
+        'amber-accent': '#D97706',
+        'secondary-container': '#FFFBEB',
+        'on-secondary-container': '#92400E',
+        'danger': '#BE123C',
+        'on-danger': '#FFFFFF',
+        'rose-accent': '#E11D48',
+        'danger-container': '#FFF1F2',
+        'on-danger-container': '#9F1239',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-body': '#334155',
+        'on-surface-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-background relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-30 bg-on-background/50 lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar (Desktop + Mobile Drawer) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 -translate-x-full lg:static lg:translate-x-0 min-h-[1024px] w-64 bg-surface border-r border-outline flex flex-col justify-between shrink-0 transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg p-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="landmark" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p class="font-title text-title-md text-on-surface leading-tight truncate" data-design-text-token="title-md">Kas Masjid Pro</p>
+              <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Masjid Al-Ikhlas</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" aria-label="Lipat atau buka sidebar" class="hidden lg:flex w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface items-center justify-center shrink-0">
+            <i data-lucide="panel-left-close" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Tutup menu" class="lg:hidden w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="x" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Menu Super Admin" class="flex flex-col gap-xs">
+          <a href="#pengurus" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Manajemen Pengurus</span>
+          </a>
+          <a href="#profil-qris" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="qr-code" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Profil &amp; Rekening QRIS</span>
+          </a>
+          <a href="#bagan-pengurus" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="network" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Bagan &amp; Foto DKM</span>
+          </a>
+          <a href="#notifikasi" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell-ring" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Notifikasi Otomatis</span>
+          </a>
+          <a href="#keamanan-backup" onclick="closeMobileSidebar()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-body hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="database-backup" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label font-label text-label-md" data-design-text-token="label-md">Keamanan &amp; Backup</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-lg border-t border-outline">
+        <div class="bg-background rounded-xl border border-outline p-md flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SA</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Ust. Farhan</p>
+            <p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Super Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-page-mobile lg:px-page-desktop py-md flex flex-wrap items-center justify-between gap-sm lg:gap-lg">
+        <div class="flex items-center gap-sm min-w-0 flex-1">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Buka menu navigasi" class="lg:hidden w-9 h-9 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0">
+            <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Panel Super Admin &amp; Konfigurasi Sistem</h1>
+            <p class="font-body text-body-sm text-on-surface-muted hidden sm:block" data-design-text-token="body-sm">Kelola hak akses pengurus (RBAC), rekening/QRIS masjid, notifikasi WhatsApp/Email, dan backup database.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm lg:gap-md shrink-0">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+            <span>Proteksi Keamanan Aktif</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-page-mobile lg:p-page-desktop flex flex-col gap-2xl max-w-6xl w-full mx-auto">
+
+        <!-- 1. Manajemen Akun Pengurus (RBAC) -->
+        <section id="pengurus" aria-labelledby="pengurus-title" class="flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 id="pengurus-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Manajemen Akun Pengurus (RBAC)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Atur peran Ketua DKM dan Bendahara untuk menjaga akuntabilitas dana umat.</p>
+            </div>
+            <button type="button" onclick="openRbacModal()" class="inline-flex items-center gap-sm px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="user-plus" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Tambah Pengurus</span>
+            </button>
+          </div>
+
+          <div class="w-full overflow-x-auto bg-surface rounded-2xl border border-outline shadow-sm">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-background">
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Nama Pengurus</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Peran (Role)</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Kontak Terdaftar</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Status</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md text-right">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Aksi</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="rbac-table-body" class="divide-y divide-outline">
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="px-lg py-md">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">H. Ahmad Dahlan</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Ketua DKM / Verifikator</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="font-body text-body-md text-on-surface-body tabular-nums" data-design-text-token="body-md">0811-2233-4455</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Aktif</span>
+                    </td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openRbacModal(0)" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Ubah Role</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-background transition-colors duration-state-change">
+                    <td class="px-lg py-md">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bpk. Surya</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Bendahara</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="font-body text-body-md text-on-surface-body tabular-nums" data-design-text-token="body-md">0813-9876-5432</span>
+                    </td>
+                    <td class="px-lg py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Aktif</span>
+                    </td>
+                    <td class="px-lg py-md text-right">
+                      <button type="button" onclick="openRbacModal(1)" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Ubah Role</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Grid 2 Kolom: Profil Masjid & Rekening/QRIS -->
+        <section id="profil-qris" class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <!-- Profil Masjid & Kontak Lengkap -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pengaturan Profil &amp; Kontak Masjid</h2>
+            <div class="flex flex-col gap-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Masjid</label>
+                  <input id="mosque-name" type="text" value="Masjid Al-Ikhlas Kota Baru" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-badge" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Label / Tahun Berdiri</label>
+                  <input id="mosque-badge" type="text" value="Profil Resmi Masjid • Berdiri Sejak 1998" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="mosque-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Deskripsi Singkat Masjid</label>
+                <textarea id="mosque-desc" rows="2" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">Pusat ibadah, pendidikan Al-Qur&#39;an, dan pemberdayaan ekonomi umat yang dikelola secara amanah, profesional, dan terbuka oleh Dewan Kemakmuran Masjid (DKM) Al-Ikhlas.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="mosque-vision" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Visi Utama DKM</label>
+                <textarea id="mosque-vision" rows="2" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">Menjadikan Masjid Al-Ikhlas sebagai pusat peribadatan yang nyaman, pusat kajian ilmu yang ramah keluarga, serta teladan pengelolaan dana umat yang transparan.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">3 Poin Misi DKM</span>
+                <input id="mosque-misi-1" type="text" value="Pelaporan kas masjid secara real-time dengan bukti nota yang dapat diakses publik." aria-label="Misi DKM 1" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-sm focus:border-primary focus:ring-primary">
+                <input id="mosque-misi-2" type="text" value="Pembinaan TPA anak, kajian rutin pekanan, dan layanan konsultasi syariah." aria-label="Misi DKM 2" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-sm focus:border-primary focus:ring-primary">
+                <input id="mosque-misi-3" type="text" value="Penyaluran zakat, infaq, sedekah, dan santunan yatim dhuafa tepat sasaran." aria-label="Misi DKM 3" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-sm focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-capacity" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kapasitas Jamaah</label>
+                  <input id="mosque-capacity" type="text" value="850 Jamaah" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-hours" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Jam Sekretariat</label>
+                  <input id="mosque-hours" type="text" value="08:00 – 17:00 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="mosque-address" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Alamat Lengkap</label>
+                <input id="mosque-address" type="text" value="Jl. Merdeka No. 45, Kel. Sukamaju, Kec. Kota Baru 16110" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-wa" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">WhatsApp Sekretariat</label>
+                  <input id="mosque-wa" type="text" value="+62 812-8840-2026" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="mosque-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Resmi DKM</label>
+                  <input id="mosque-email" type="email" value="sekretariat@masjidalikhlas.or.id" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="approval-limit" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Batas Pengeluaran Wajib Persetujuan DKM (Rp)</label>
+                <input id="approval-limit" type="number" value="1000000" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-title text-title-md tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+            <button type="button" onclick="saveProfilConfig(&#39;Seluruh teks profil, misi &amp; kontak masjid berhasil disimpan&#39;)" class="self-start px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+              <span data-design-text-token="label-md">Simpan Profil &amp; Kontak</span>
+            </button>
+          </article>
+
+          <!-- Konfigurasi Rekening & QRIS -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Konfigurasi Rekening &amp; QRIS</h2>
+              <div class="flex flex-col gap-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                  <div class="flex flex-col gap-xs">
+                    <label for="bank-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Bank Syariah</label>
+                    <input id="bank-name" type="text" value="BSI" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <label for="bank-number" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nomor Rekening</label>
+                    <input id="bank-number" type="text" value="7123-4567-89" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-primary">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="bank-holder" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Atas Nama Rekening</label>
+                  <input id="bank-holder" type="text" value="a.n. DKM Masjid Al-Ikhlas" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="qris-nmid" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Merchant ID QRIS (NMID)</label>
+                  <input id="qris-nmid" type="text" value="ID1026000481920" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+                </div>
+                <label class="bg-background rounded-xl border border-outline p-md flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface-body" data-design-text-token="body-sm">Aktifkan QRIS Statis/Dinamis di halaman donasi publik</span>
+                  <input id="qris-active" type="checkbox" checked onchange="saveProfilConfig(&#39;Status QRIS publik diperbarui&#39;)" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                </label>
+              </div>
+            </div>
+            <button type="button" onclick="saveProfilConfig(&#39;Konfigurasi rekening &amp; QRIS berhasil disimpan&#39;)" class="self-start px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+              <span data-design-text-token="label-md">Simpan Rekening &amp; QRIS</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- 2a. Jadwal Sholat & Fasilitas Masjid -->
+        <section id="jadwal-fasilitas" class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <!-- Jadwal Sholat -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pengaturan Jadwal Sholat</h2>
+              <div class="flex flex-col gap-xs">
+                <label for="edit-prayer-region" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Wilayah Jadwal Sholat</label>
+                <input id="edit-prayer-region" type="text" value="Wilayah Kota Baru &amp; Sekitarnya" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <label for="edit-prayer-subuh" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Subuh</label>
+                  <input id="edit-prayer-subuh" type="text" value="04:28 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="edit-prayer-dzuhur" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Dzuhur</label>
+                  <input id="edit-prayer-dzuhur" type="text" value="11:55 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="edit-prayer-ashar" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ashar</label>
+                  <input id="edit-prayer-ashar" type="text" value="15:18 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="edit-prayer-maghrib" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Maghrib</label>
+                  <input id="edit-prayer-maghrib" type="text" value="18:02 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="edit-prayer-isya" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Isya</label>
+                  <input id="edit-prayer-isya" type="text" value="19:16 WIB" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="saveProfilConfig(&#39;Jadwal sholat masjid berhasil diperbarui&#39;)" class="self-start px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+              <span data-design-text-token="label-md">Simpan Jadwal Sholat</span>
+            </button>
+          </article>
+
+          <!-- Fasilitas Jamaah -->
+          <article class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pengaturan Fasilitas Jamaah</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <input id="edit-facility-1" type="text" value="Ruang Utama Ber-AC" aria-label="Fasilitas 1" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <input id="edit-facility-2" type="text" value="Wudhu Ramah Lansia" aria-label="Fasilitas 2" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <input id="edit-facility-3" type="text" value="Perpustakaan &amp; TPA" aria-label="Fasilitas 3" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <input id="edit-facility-4" type="text" value="Parkir Mobil &amp; Motor" aria-label="Fasilitas 4" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <input id="edit-facility-5" type="text" value="Layanan Ambulans Gratis" aria-label="Fasilitas 5" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <input id="edit-facility-6" type="text" value="Aula Kajian &amp; Akad" aria-label="Fasilitas 6" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+            <button type="button" onclick="saveProfilConfig(&#39;Daftar fasilitas jamaah berhasil diperbarui&#39;)" class="self-start px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+              <span data-design-text-token="label-md">Simpan Fasilitas</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- 2b. Pengaturan Bagan Struktur & Foto Pengurus DKM -->
+        <section id="bagan-pengurus" aria-labelledby="bagan-title" class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 id="bagan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pengaturan Bagan &amp; Foto Pengurus DKM</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ubah foto, nama, jabatan, dan tugas pengurus yang tampil pada bagan struktur di halaman Profil Masjid.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <input id="board-period" type="text" value="Periode 2024–2027" aria-label="Periode kepengurusan" class="px-md py-xs rounded-xl border border-outline bg-background font-label text-label-sm text-on-surface focus:border-primary focus:ring-primary">
+              <a href="../profil-kontak/ProfilKontakMasjid.html" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-background border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-sm">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Lihat Halaman Profil</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <!-- Ketua DKM -->
+            <div class="bg-background rounded-2xl border border-outline p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img id="edit-ketua-preview" src="images/image_1.png" alt="Foto Ketua DKM" class="w-16 h-16 rounded-full object-cover border-2 border-primary shrink-0">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Posisi Bagan 1 (Puncak)</span>
+                  <label class="inline-flex items-center gap-xs self-start px-md py-xs rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-sm">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm">Ganti Foto</span>
+                    <input type="file" accept="image/*" class="sr-only" onchange="previewBoardPhoto(&#39;ketua&#39;, this)">
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <input id="edit-ketua-role" type="text" value="Ketua DKM" aria-label="Jabatan Posisi 1" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-label text-label-md text-on-surface focus:border-primary focus:ring-primary">
+                <input id="edit-ketua-name" type="text" value="H. Ahmad Fauzi" aria-label="Nama Posisi 1" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <input id="edit-ketua-desc" type="text" value="Penanggung jawab &amp; otorisasi utama" aria-label="Tugas Posisi 1" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-sm text-on-surface-body focus:border-primary focus:ring-primary">
+            </div>
+
+            <!-- Sekretaris Umum -->
+            <div class="bg-background rounded-2xl border border-outline p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img id="edit-sekretaris-preview" src="images/image_2.png" alt="Foto Sekretaris Umum" class="w-16 h-16 rounded-full object-cover border border-outline-strong shrink-0">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Posisi Bagan 2 (Kiri)</span>
+                  <label class="inline-flex items-center gap-xs self-start px-md py-xs rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-sm">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm">Ganti Foto</span>
+                    <input type="file" accept="image/*" class="sr-only" onchange="previewBoardPhoto(&#39;sekretaris&#39;, this)">
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <input id="edit-sekretaris-role" type="text" value="Sekretaris Umum" aria-label="Jabatan Posisi 2" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-label text-label-md text-on-surface focus:border-primary focus:ring-primary">
+                <input id="edit-sekretaris-name" type="text" value="Ust. Ridwan Hakim" aria-label="Nama Posisi 2" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <input id="edit-sekretaris-desc" type="text" value="Administrasi &amp; perizinan fasilitas" aria-label="Tugas Posisi 2" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-sm text-on-surface-body focus:border-primary focus:ring-primary">
+            </div>
+
+            <!-- Bendahara -->
+            <div class="bg-background rounded-2xl border border-outline p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img id="edit-bendahara-preview" src="images/image_3.png" alt="Foto Bendahara" class="w-16 h-16 rounded-full object-cover border border-outline-strong shrink-0">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Posisi Bagan 3 (Tengah)</span>
+                  <label class="inline-flex items-center gap-xs self-start px-md py-xs rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-sm">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm">Ganti Foto</span>
+                    <input type="file" accept="image/*" class="sr-only" onchange="previewBoardPhoto(&#39;bendahara&#39;, this)">
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <input id="edit-bendahara-role" type="text" value="Bendahara" aria-label="Jabatan Posisi 3" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-label text-label-md text-on-surface focus:border-primary focus:ring-primary">
+                <input id="edit-bendahara-name" type="text" value="H. Hendra Wijaya" aria-label="Nama Posisi 3" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <input id="edit-bendahara-desc" type="text" value="Pembukuan &amp; verifikasi infaq" aria-label="Tugas Posisi 3" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-sm text-on-surface-body focus:border-primary focus:ring-primary">
+            </div>
+
+            <!-- Dakwah & Sosial -->
+            <div class="bg-background rounded-2xl border border-outline p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img id="edit-dakwah-preview" src="images/image_4.png" alt="Foto Dakwah &amp; Sosial" class="w-16 h-16 rounded-full object-cover border border-outline-strong shrink-0">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Posisi Bagan 4 (Kanan)</span>
+                  <label class="inline-flex items-center gap-xs self-start px-md py-xs rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-sm">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 stroke-[1.75] text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="label-sm">Ganti Foto</span>
+                    <input type="file" accept="image/*" class="sr-only" onchange="previewBoardPhoto(&#39;dakwah&#39;, this)">
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <input id="edit-dakwah-role" type="text" value="Dakwah &amp; Sosial" aria-label="Jabatan Posisi 4" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-label text-label-md text-on-surface focus:border-primary focus:ring-primary">
+                <input id="edit-dakwah-name" type="text" value="Ust. Salman Al-Farisi" aria-label="Nama Posisi 4" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <input id="edit-dakwah-desc" type="text" value="Kajian rutin &amp; santunan yatim" aria-label="Tugas Posisi 4" class="w-full px-md py-sm rounded-xl border border-outline bg-surface font-body text-body-sm text-on-surface-body focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-outline">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Perubahan tersimpan otomatis ke halaman Profil &amp; Kontak Masjid.</span>
+            <button type="button" onclick="saveProfilConfig(&#39;Bagan struktur &amp; foto pengurus DKM berhasil diperbarui&#39;)" class="inline-flex items-center gap-sm px-xl py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="save" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Simpan Bagan &amp; Foto Pengurus</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Grid 2 Kolom: Notifikasi Otomatis & Keamanan/Backup -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <!-- Integrasi Notifikasi Otomatis (Email & WhatsApp) -->
+          <article id="notifikasi" class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifikasi Otomatis (WA &amp; Email)</h2>
+              <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Terhubung</span>
+            </div>
+
+            <div class="divide-y divide-outline">
+              <label class="py-md flex items-center justify-between gap-md cursor-pointer">
+                <div>
+                  <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">e-Kwitansi Otomatis ke Donatur</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kirim PDF &amp; konfirmasi setelah diverifikasi bendahara.</p>
+                </div>
+                <input id="notif-donatur" type="checkbox" checked onchange="saveProfilConfig(&#39;Pengaturan notifikasi donatur disimpan&#39;)" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <label class="py-md flex items-center justify-between gap-md cursor-pointer">
+                <div>
+                  <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Peringatan Persetujuan Ketua DKM</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Notifikasi instan saat pengeluaran melebihi batas persetujuan diajukan.</p>
+                </div>
+                <input id="notif-dkm" type="checkbox" checked onchange="saveProfilConfig(&#39;Pengaturan notifikasi DKM disimpan&#39;)" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <label class="py-md flex items-center justify-between gap-md cursor-pointer">
+                <div>
+                  <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rekap Saldo Jumat Pagi</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Kirim otomatis setiap Jumat pukul 06:00 WIB ke pengurus inti.</p>
+                </div>
+                <input id="notif-jumat" type="checkbox" checked onchange="saveProfilConfig(&#39;Jadwal rekap Jumat pagi disimpan&#39;)" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+              </label>
+            </div>
+          </article>
+
+          <!-- Keamanan & Backup Database Berkala -->
+          <article id="keamanan-backup" class="bg-surface rounded-2xl border border-outline shadow-sm p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Keamanan &amp; Backup Database</h2>
+                <span id="backup-badge" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Harian 02:00</span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="backup-schedule" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Jadwal Backup Otomatis</label>
+                <select id="backup-schedule" onchange="updateBackupSchedule()" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                  <option value="Harian 02:00">Harian — Pukul 02:00 WIB</option>
+                  <option value="Harian 00:00">Harian — Pukul 00:00 WIB</option>
+                  <option value="Mingguan Ahad">Mingguan — Setiap Ahad 02:00 WIB</option>
+                </select>
+              </div>
+
+              <div class="bg-background rounded-xl border border-outline p-lg flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Backup Terakhir Berhasil</span>
+                <p id="last-backup-time" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">30 Des 2026, 02:00 WIB • 18,4 MB</p>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Proteksi CSRF, XSS, Rate Limiting, dan validasi berkas maks. 2MB aktif.</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="runBackup()" class="w-full inline-flex items-center justify-center gap-sm py-md px-lg rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="database-backup" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Jalankan Backup Sekarang</span>
+            </button>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Modal Tambah / Ubah Pengurus (RBAC) -->
+    <div id="rbac-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rbac-modal-title" class="fixed inset-0 z-50 bg-on-background/50 flex items-center justify-center p-lg">
+      <div class="w-full max-w-md bg-surface rounded-2xl border border-outline shadow-xl p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <h3 id="rbac-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tambah Akun Pengurus</h3>
+          <button type="button" onclick="closeRbacModal()" aria-label="Tutup" class="w-8 h-8 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form onsubmit="submitRbacModal(event)" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="rbac-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Lengkap Pengurus</label>
+            <input id="rbac-name" type="text" required placeholder="Contoh: Ust. Ridwan Hakim" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="rbac-role" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Peran (Role)</label>
+            <select id="rbac-role" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              <option value="Ketua DKM / Verifikator">Ketua DKM / Verifikator</option>
+              <option value="Bendahara">Bendahara</option>
+              <option value="Sekretaris Umum">Sekretaris Umum</option>
+              <option value="Super Admin">Super Admin</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <label for="rbac-phone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kontak Terdaftar</label>
+              <input id="rbac-phone" type="text" required placeholder="0812-xxxx-xxxx" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="rbac-status" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Status Akun</label>
+              <select id="rbac-status" class="w-full px-md py-sm rounded-xl border border-outline bg-background text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-sm pt-sm">
+            <button type="button" onclick="closeRbacModal()" class="px-lg py-sm rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-md">Batal</button>
+            <button type="submit" class="px-lg py-sm rounded-xl bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Simpan Akun</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 lg:left-auto lg:right-6 lg:translate-x-0 z-50 bg-on-surface text-surface px-lg py-sm rounded-xl shadow-md font-label text-label-md max-w-[calc(100vw-2rem)] text-center">
+      <span id="toast-msg" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="c13311670efcf8ef===../../images/pengurus_ketua.jpg|||02c67f9abc097495===../../images/pengurus_sekretaris.jpg|||01c3284c0289c896===../../images/pengurus_bendahara.jpg|||6d7fdca59131f812===../../images/pengurus_dakwah.jpg">
+    let sidebarCollapsed = false;
+    let editingRbacIndex = null;
+    let rbacAccounts = [
+      { name: 'H. Ahmad Dahlan', role: 'Ketua DKM / Verifikator', phone: '0811-2233-4455', status: 'Aktif' },
+      { name: 'Bpk. Surya', role: 'Bendahara', phone: '0813-9876-5432', status: 'Aktif' }
+    ];
+
+    function openMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleSidebar() {
+      sidebarCollapsed = !sidebarCollapsed;
+      const aside = document.getElementById('admin-sidebar');
+      aside.classList.toggle('w-64', !sidebarCollapsed);
+      aside.classList.toggle('w-20', sidebarCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => {
+        el.hidden = sidebarCollapsed;
+      });
+    }
+
+    function renderRbacTable() {
+      const tbody = document.getElementById('rbac-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = rbacAccounts.map((acc, idx) => {
+        const roleBadge = acc.role.includes('Bendahara')
+          ? 'bg-secondary-container text-on-secondary-container'
+          : 'bg-primary-container text-on-primary-container';
+        const statusBadge = acc.status === 'Aktif'
+          ? 'bg-primary-container text-on-primary-container'
+          : 'bg-surface-subtle text-on-surface-muted';
+        return `
+          <tr class="hover:bg-background transition-colors duration-state-change">
+            <td class="px-lg py-md"><span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${acc.name}</span></td>
+            <td class="px-lg py-md"><span class="inline-flex items-center px-sm py-xs rounded-full ${roleBadge} font-label text-label-sm" data-design-text-token="label-sm">${acc.role}</span></td>
+            <td class="px-lg py-md"><span class="font-body text-body-md text-on-surface-body tabular-nums" data-design-text-token="body-md">${acc.phone}</span></td>
+            <td class="px-lg py-md"><span class="inline-flex items-center px-sm py-xs rounded-full ${statusBadge} font-label text-label-sm" data-design-text-token="label-sm">${acc.status}</span></td>
+            <td class="px-lg py-md text-right">
+              <button type="button" onclick="openRbacModal(${idx})" class="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ubah Role</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openRbacModal(idx = null) {
+      editingRbacIndex = idx;
+      const modal = document.getElementById('rbac-modal');
+      const title = document.getElementById('rbac-modal-title');
+      if (idx !== null && rbacAccounts[idx]) {
+        const acc = rbacAccounts[idx];
+        title.textContent = 'Ubah Hak Akses Pengurus';
+        document.getElementById('rbac-name').value = acc.name;
+        document.getElementById('rbac-role').value = acc.role;
+        document.getElementById('rbac-phone').value = acc.phone;
+        document.getElementById('rbac-status').value = acc.status;
+      } else {
+        title.textContent = 'Tambah Akun Pengurus';
+        document.getElementById('rbac-name').value = '';
+        document.getElementById('rbac-role').value = 'Bendahara';
+        document.getElementById('rbac-phone').value = '';
+        document.getElementById('rbac-status').value = 'Aktif';
+      }
+      modal.hidden = false;
+    }
+
+    function closeRbacModal() {
+      document.getElementById('rbac-modal').hidden = true;
+    }
+
+    function submitRbacModal(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('rbac-name').value.trim(),
+        role: document.getElementById('rbac-role').value,
+        phone: document.getElementById('rbac-phone').value.trim(),
+        status: document.getElementById('rbac-status').value
+      };
+      if (editingRbacIndex !== null) {
+        rbacAccounts[editingRbacIndex] = entry;
+      } else {
+        rbacAccounts.push(entry);
+      }
+      renderRbacTable();
+      closeRbacModal();
+      saveProfilConfig('Akun pengurus ' + entry.name + ' berhasil disimpan');
+    }
+
+    function updateBackupSchedule() {
+      const val = document.getElementById('backup-schedule').value;
+      document.getElementById('backup-badge').textContent = val;
+      saveProfilConfig('Jadwal backup otomatis diubah ke ' + val);
+    }
+
+    function runBackup() {
+      document.getElementById('last-backup-time').textContent = '30 Des 2026, 09:45 WIB • 18,5 MB';
+      showToast('Backup database terenkripsi selesai disimpan.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    const boardPhotos = {
+      ketua: 'https://lh3.googleusercontent.com/aida/ALJJyrDHTfoEoiruOCNUw4IT90ogMFD0PXW8VLaJ288omGFdkj99wRr-TeyCBRdmp2FIGebJbtm_NvKJsQWbCflYhauhJJWsI1DB2yNJNr6Zk6Sxb9ucyx7GMUuVFpJKSFkevOjv_O4LIvYT5hhEu9G10zpLUmY2pLT4woF1oqmPfzFLg-XjLTGwLan5X9e4siXrqMWXzpKhm_yjt1YwX_cz_f3pi8m-YM3oFWUMmracsN0V4-hUGNazKDpE',
+      sekretaris: 'https://lh3.googleusercontent.com/aida/ALJJyrCv9mZtmm7AX2OG9PVS8s4ig4jSjY4-lDBQpZVTbGiw8azTzx-dJWhKUITU4u7CK39jaK0fBYs8cXFdyatwwJ1mAvDg0ZL-MHBuUVZq2r6TKHQZbWOZjO6YKZTY5e76bmRzUWXAdAseWiEGhs-g7SHAdC0NYlaE7YK3ysPa53qJgbe9-8U50JVDRwCP9gJYKdc6mj27mJL9MpY3ulqW8wkSyP0vSn4tREJ1hp1YhdzRbR2b6N1b3yRGcYRcb28',
+      bendahara: 'https://lh3.googleusercontent.com/aida/ALJJyrC0FjW59-g7Ar55v3b6UBdK-sz83wV2OUKwA5ozefP48-GSMwPtelvRfURv4EcnLhaByLoy9WM6ZWruGK4xYwMvwBsNAcEYm_QzxdjPXuvI6alpHbHPGqEmxKUWEcpZsRCR_LDS65xMvOtGBpbiSEFBuEvd-ogNQUc72KqKgfHKM8q0TOaQF6xf-cyWPqd0273fluShocQJaXCx6nuPBcD7ICf5W8YrDzk8eygpb45C-9mGhEHg7nI_gOkOYgY',
+      dakwah: 'https://lh3.googleusercontent.com/aida/ALJJyrC9i_eVLgOAMezJ-H0zIuDGdJc6Mr1zhK9Or0NKLKIWeCwo3ub_U0ORgqYv0uRNZJb7bXt-mnJgmo_FnnJqb7n68ywg6jhUkfsFAD1o1AFtmE-FhzPvi45Zlx6HHE_N6nly96porhXzehh-M1JCah-6VimMRAizNknnrFhipSpudGJb1zhficOXLzEyBvEJkDdKb-apbAIIlty3jzyi75L8GzUF-sBqi3_6-SGjw3A7Pi9pSZWqiFaGsA'
+    };
+
+    function previewBoardPhoto(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        boardPhotos[key] = ev.target.result;
+        const img = document.getElementById('edit-' + key + '-preview');
+        if (img) img.src = ev.target.result;
+        showToast('Foto pengurus diperbarui. Klik Simpan Bagan untuk menyimpan.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfilConfig(msg) {
+      const cfg = {
+        mosqueName: document.getElementById('mosque-name').value.trim(),
+        badgeText: document.getElementById('mosque-badge').value.trim(),
+        mosqueDesc: document.getElementById('mosque-desc').value.trim(),
+        vision: document.getElementById('mosque-vision').value.trim(),
+        missions: [
+          document.getElementById('mosque-misi-1').value.trim(),
+          document.getElementById('mosque-misi-2').value.trim(),
+          document.getElementById('mosque-misi-3').value.trim()
+        ],
+        capacity: document.getElementById('mosque-capacity').value.trim(),
+        officeHours: document.getElementById('mosque-hours').value.trim(),
+        address: document.getElementById('mosque-address').value.trim(),
+        whatsapp: document.getElementById('mosque-wa').value.trim(),
+        email: document.getElementById('mosque-email').value.trim(),
+        approvalLimit: document.getElementById('approval-limit').value,
+        bankName: document.getElementById('bank-name').value.trim(),
+        bankNumber: document.getElementById('bank-number').value.trim(),
+        bankHolder: document.getElementById('bank-holder').value.trim(),
+        qrisNmid: document.getElementById('qris-nmid').value.trim(),
+        qrisActive: document.getElementById('qris-active').checked,
+        prayerTimes: {
+          region: document.getElementById('edit-prayer-region').value.trim(),
+          subuh: document.getElementById('edit-prayer-subuh').value.trim(),
+          dzuhur: document.getElementById('edit-prayer-dzuhur').value.trim(),
+          ashar: document.getElementById('edit-prayer-ashar').value.trim(),
+          maghrib: document.getElementById('edit-prayer-maghrib').value.trim(),
+          isya: document.getElementById('edit-prayer-isya').value.trim()
+        },
+        facilities: [1, 2, 3, 4, 5, 6].map(i => document.getElementById('edit-facility-' + i).value.trim()),
+        boardPeriod: document.getElementById('board-period').value.trim(),
+        board: {
+          ketua: {
+            role: document.getElementById('edit-ketua-role').value.trim(),
+            name: document.getElementById('edit-ketua-name').value.trim(),
+            desc: document.getElementById('edit-ketua-desc').value.trim(),
+            photo: boardPhotos.ketua
+          },
+          sekretaris: {
+            role: document.getElementById('edit-sekretaris-role').value.trim(),
+            name: document.getElementById('edit-sekretaris-name').value.trim(),
+            desc: document.getElementById('edit-sekretaris-desc').value.trim(),
+            photo: boardPhotos.sekretaris
+          },
+          bendahara: {
+            role: document.getElementById('edit-bendahara-role').value.trim(),
+            name: document.getElementById('edit-bendahara-name').value.trim(),
+            desc: document.getElementById('edit-bendahara-desc').value.trim(),
+            photo: boardPhotos.bendahara
+          },
+          dakwah: {
+            role: document.getElementById('edit-dakwah-role').value.trim(),
+            name: document.getElementById('edit-dakwah-name').value.trim(),
+            desc: document.getElementById('edit-dakwah-desc').value.trim(),
+            photo: boardPhotos.dakwah
+          }
+        },
+        notifications: {
+          donatur: document.getElementById('notif-donatur').checked,
+          dkm: document.getElementById('notif-dkm').checked,
+          jumat: document.getElementById('notif-jumat').checked
+        },
+        backupSchedule: document.getElementById('backup-schedule').value,
+        rbacAccounts
+      };
+      try {
+        localStorage.setItem('kasMasjidProfilConfig', JSON.stringify(cfg));
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+      showToast(msg);
+    }
+
+    function loadProfilConfig() {
+      try {
+        const raw = localStorage.getItem('kasMasjidProfilConfig');
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        const setVal = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val !== undefined && val !== '') el.value = val;
+        };
+        setVal('mosque-name', cfg.mosqueName);
+        setVal('mosque-badge', cfg.badgeText);
+        setVal('mosque-desc', cfg.mosqueDesc);
+        setVal('mosque-vision', cfg.vision);
+        if (Array.isArray(cfg.missions)) {
+          cfg.missions.forEach((m, i) => setVal('mosque-misi-' + (i + 1), m));
+        }
+        setVal('mosque-capacity', cfg.capacity);
+        setVal('mosque-hours', cfg.officeHours);
+        setVal('mosque-address', cfg.address);
+        setVal('mosque-wa', cfg.whatsapp);
+        setVal('mosque-email', cfg.email);
+        setVal('approval-limit', cfg.approvalLimit);
+        setVal('bank-name', cfg.bankName);
+        setVal('bank-number', cfg.bankNumber);
+        setVal('bank-holder', cfg.bankHolder);
+        setVal('qris-nmid', cfg.qrisNmid);
+        if (typeof cfg.qrisActive === 'boolean') {
+          document.getElementById('qris-active').checked = cfg.qrisActive;
+        }
+        if (cfg.prayerTimes) {
+          setVal('edit-prayer-region', cfg.prayerTimes.region);
+          setVal('edit-prayer-subuh', cfg.prayerTimes.subuh);
+          setVal('edit-prayer-dzuhur', cfg.prayerTimes.dzuhur);
+          setVal('edit-prayer-ashar', cfg.prayerTimes.ashar);
+          setVal('edit-prayer-maghrib', cfg.prayerTimes.maghrib);
+          setVal('edit-prayer-isya', cfg.prayerTimes.isya);
+        }
+        if (Array.isArray(cfg.facilities)) {
+          cfg.facilities.forEach((f, i) => setVal('edit-facility-' + (i + 1), f));
+        }
+        setVal('board-period', cfg.boardPeriod);
+
+        if (cfg.board) {
+          ['ketua', 'sekretaris', 'bendahara', 'dakwah'].forEach(key => {
+            const item = cfg.board[key];
+            if (!item) return;
+            setVal('edit-' + key + '-role', item.role);
+            setVal('edit-' + key + '-name', item.name);
+            setVal('edit-' + key + '-desc', item.desc);
+            if (item.photo) {
+              boardPhotos[key] = item.photo;
+              const img = document.getElementById('edit-' + key + '-preview');
+              if (img) img.src = item.photo;
+            }
+          });
+        }
+        if (cfg.notifications) {
+          if (typeof cfg.notifications.donatur === 'boolean') document.getElementById('notif-donatur').checked = cfg.notifications.donatur;
+          if (typeof cfg.notifications.dkm === 'boolean') document.getElementById('notif-dkm').checked = cfg.notifications.dkm;
+          if (typeof cfg.notifications.jumat === 'boolean') document.getElementById('notif-jumat').checked = cfg.notifications.jumat;
+        }
+        if (cfg.backupSchedule) {
+          setVal('backup-schedule', cfg.backupSchedule);
+          document.getElementById('backup-badge').textContent = cfg.backupSchedule;
+        }
+        if (Array.isArray(cfg.rbacAccounts) && cfg.rbacAccounts.length) {
+          rbacAccounts = cfg.rbacAccounts;
+          renderRbacTable();
+        }
+      } catch (err) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfilConfig();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>
