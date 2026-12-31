@@ -8,7 +8,7 @@ export const ROLE_CONFIG = {
   bendahara: {
     email: 'bendahara@alikhlas.or.id',
     label: 'Masuk sebagai Bendahara',
-    target: '/bendahara/catat-transaksi',
+    target: '/bendahara',
   },
   dkm: {
     email: 'ketua.dkm@alikhlas.or.id',
@@ -18,7 +18,7 @@ export const ROLE_CONFIG = {
   admin: {
     email: 'superadmin@alikhlas.or.id',
     label: 'Masuk sebagai Super Admin',
-    target: '/dkm',
+    target: '/super-admin',
   },
 };
 

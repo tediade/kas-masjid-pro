@@ -8,6 +8,9 @@ import CatatanTransaksiPage from './pages/CatatanTransaksiPage.jsx';
 import FormDonasiPage from './pages/FormDonasiPage.jsx';
 import InventarisPage from './pages/InventarisPage.jsx';
 import LaporanEksporPage from './pages/LaporanEksporPage.jsx';
+import PanelBendaharaPage from './pages/PanelBendaharaPage.jsx';
+import PanelSuperAdminPage from './pages/PanelSuperAdminPage.jsx';
+import ProfilPage from './pages/ProfilPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 
 export default function App() {
@@ -18,10 +21,13 @@ export default function App() {
       <Route path="/dkm/persetujuan" element={<PersetujuanDkmPage />} />
       <Route path="/dkm/audit-log" element={<AuditLogPage />} />
       <Route path="/dkm/terbitkan-lpj" element={<TerbitkanLpjPage />} />
+      <Route path="/bendahara" element={<PanelBendaharaPage />} />
       <Route path="/bendahara/catat-transaksi" element={<CatatanTransaksiPage />} />
       <Route path="/bendahara/inventaris" element={<InventarisPage />} />
       <Route path="/bendahara/laporan-ekspor" element={<LaporanEksporPage />} />
       <Route path="/donasi" element={<FormDonasiPage />} />
+      <Route path="/super-admin" element={<PanelSuperAdminPage />} />
+      <Route path="/profil" element={<ProfilPage />} />
       <Route path="/login-pengurus" element={<LoginPage />} />
     </Routes>
   );
