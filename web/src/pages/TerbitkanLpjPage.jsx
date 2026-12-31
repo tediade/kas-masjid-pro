@@ -209,7 +209,7 @@ export default function TerbitkanLpjPage() {
                           Salin Ringkasan
                         </button>
                         <Link
-                          to="/#transparansi"
+                          to="/transparansi#laporan"
                           className="px-md py-xs rounded-xl bg-surface border border-outline text-on-surface-body hover:bg-surface-subtle font-label text-label-sm"
                         >
                           Lihat di Portal

@@ -148,7 +148,7 @@ export default function LaporanEksporPage() {
                   </button>
                 ) : (
                   <Link
-                    to="/#transparansi"
+                    to="/transparansi#laporan"
                     className="px-md py-sm rounded-xl bg-surface border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-sm shrink-0"
                   >
                     Buka Portal

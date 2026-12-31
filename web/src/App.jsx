@@ -11,6 +11,8 @@ import LaporanEksporPage from './pages/LaporanEksporPage.jsx';
 import PanelBendaharaPage from './pages/PanelBendaharaPage.jsx';
 import PanelSuperAdminPage from './pages/PanelSuperAdminPage.jsx';
 import ProfilPage from './pages/ProfilPage.jsx';
+import TagihanRutinPage from './pages/TagihanRutinPage.jsx';
+import TransparansiPage from './pages/TransparansiPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 
 export default function App() {
@@ -24,8 +26,10 @@ export default function App() {
       <Route path="/bendahara" element={<PanelBendaharaPage />} />
       <Route path="/bendahara/catat-transaksi" element={<CatatanTransaksiPage />} />
       <Route path="/bendahara/inventaris" element={<InventarisPage />} />
+      <Route path="/bendahara/tagihan-rutin" element={<TagihanRutinPage />} />
       <Route path="/bendahara/laporan-ekspor" element={<LaporanEksporPage />} />
       <Route path="/donasi" element={<FormDonasiPage />} />
+      <Route path="/transparansi" element={<TransparansiPage />} />
       <Route path="/super-admin" element={<PanelSuperAdminPage />} />
       <Route path="/profil" element={<ProfilPage />} />
       <Route path="/login-pengurus" element={<LoginPage />} />

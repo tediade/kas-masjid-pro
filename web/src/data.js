@@ -1,6 +1,6 @@
 export const LINKS = {
   beranda: '#beranda',
-  transparansi: '#transparansi',
+  transparansi: '/transparansi',
   kegiatan: '#kegiatan',
   donasi: '/donasi',
   profil: '/profil',

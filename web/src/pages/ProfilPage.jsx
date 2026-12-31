@@ -100,8 +100,8 @@ export default function ProfilPage() {
 
           <nav aria-label="Navigasi desktop jamaah" className="hidden md:flex items-center gap-lg">
             <Link to="/" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Beranda</Link>
-            <Link to="/#transparansi" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Program</Link>
-            <Link to="/#transparansi" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Mutasi</Link>
+            <Link to="/transparansi#program" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Program</Link>
+            <Link to="/transparansi#mutasi" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Mutasi</Link>
             <Link to="/donasi" className="font-label text-label-md text-on-surface-body hover:text-on-surface transition-colors duration-state-change">Donasi</Link>
             <a href="#profil" className="font-label text-label-md text-primary">Profil &amp; Kontak</a>
           </nav>
@@ -462,7 +462,7 @@ export default function ProfilPage() {
 
           <div className="flex flex-wrap items-center gap-md">
             <Link to="/" className="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change">Beranda</Link>
-            <Link to="/#transparansi" className="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change">Mutasi Kas</Link>
+            <Link to="/transparansi#mutasi" className="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change">Mutasi Kas</Link>
             <Link to="/donasi" className="font-label text-label-sm text-on-surface-body hover:text-primary transition-colors duration-state-change">Donasi Online</Link>
             <Link to="/login-pengurus" className="inline-flex items-center gap-xs font-label text-label-sm text-primary hover:underline">
               <LogIn className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
@@ -477,7 +477,7 @@ export default function ProfilPage() {
           <Home className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
           <span className="font-label text-label-sm">Beranda</span>
         </Link>
-        <Link to="/#transparansi" className="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
+        <Link to="/transparansi#mutasi" className="flex flex-col items-center justify-center gap-xs py-xs rounded-xl text-on-surface-muted hover:text-on-surface">
           <ArrowLeftRight className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
           <span className="font-label text-label-sm">Mutasi</span>
         </Link>

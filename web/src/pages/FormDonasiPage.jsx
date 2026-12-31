@@ -105,7 +105,7 @@ export default function FormDonasiPage() {
         <div className="w-full max-w-2xl mx-auto px-page-mobile md:px-page-desktop py-md flex items-center justify-between gap-sm">
           <div className="flex items-center gap-sm min-w-0">
             <Link
-              to="/#transparansi"
+              to="/transparansi"
               aria-label="Kembali ke Transparansi Kas"
               className="w-9 h-9 rounded-xl bg-surface-subtle text-on-surface-body hover:text-on-surface flex items-center justify-center shrink-0 transition-colors duration-state-change"
             >
